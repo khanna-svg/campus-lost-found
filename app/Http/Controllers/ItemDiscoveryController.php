@@ -181,7 +181,7 @@ class ItemDiscoveryController extends Controller
 
             // Generate photo URL
             if (! empty($item->photo_path) && $item->photo_path !== 'placeholder.jpg') {
-                if (filter_var($item->photo_path, FILTER_VALIDATE_URL)) {
+                if (filter_var($item->photo_path, FILTER_VALIDATE_URL) || str_starts_with($item->photo_path, '/')) {
                     $item->photo_url = $item->photo_path;
                 } else {
                     $item->photo_url = "{$supabaseUrl}/storage/v1/object/public/{$photosBucket}/" . ltrim($item->photo_path, '/');

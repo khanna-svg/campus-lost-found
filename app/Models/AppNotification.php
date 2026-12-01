@@ -59,11 +59,36 @@ class AppNotification extends Model
     }
 
     /**
+     * Check whether the related record still exists to prevent 404 redirects.
+     */
+    public function relatedTargetExists(): bool
+    {
+        if (! $this->related_type || ! $this->related_id) {
+            return false;
+        }
+
+        if (array_key_exists('target_exists', $this->attributes)) {
+            return (bool) $this->attributes['target_exists'];
+        }
+
+        return match ($this->related_type) {
+            'lost_item' => LostItem::where('id', $this->related_id)->exists(),
+            'found_item' => FoundItem::where('id', $this->related_id)->exists(),
+            'claim_request' => ClaimRequest::where('id', $this->related_id)->exists(),
+            default => false,
+        };
+    }
+
+    /**
      * Compute route to the related model if applicable.
      */
     public function getActionUrlAttribute(): ?string
     {
         if (! $this->related_type || ! $this->related_id) {
+            return null;
+        }
+
+        if (array_key_exists('target_exists', $this->attributes) && ! $this->attributes['target_exists']) {
             return null;
         }
 

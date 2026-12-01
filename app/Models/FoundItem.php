@@ -88,17 +88,17 @@ class FoundItem extends Model
      */
     public function getPhotoUrlAttribute(): ?string
     {
-        if (! $this->photo_path) {
+        if (! $this->photo_path || $this->photo_path === 'placeholder.jpg') {
             return null;
         }
 
-        if (filter_var($this->photo_path, FILTER_VALIDATE_URL)) {
+        if (filter_var($this->photo_path, FILTER_VALIDATE_URL) || str_starts_with($this->photo_path, '/')) {
             return $this->photo_path;
         }
 
         $base = config('supabase.url');
         $bucket = config('supabase.buckets.photos', 'item-photos');
 
-        return "{$base}/storage/v1/object/public/{$bucket}/{$this->photo_path}";
+        return "{$base}/storage/v1/object/public/{$bucket}/" . ltrim($this->photo_path, '/');
     }
 }

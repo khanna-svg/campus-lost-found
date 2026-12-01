@@ -68,11 +68,11 @@ class LostItem extends Model
 
     public function getPhotoUrlAttribute(): ?string
     {
-        if (! $this->photo_path) {
+        if (! $this->photo_path || $this->photo_path === 'placeholder.jpg') {
             return null;
         }
 
-        if (filter_var($this->photo_path, FILTER_VALIDATE_URL)) {
+        if (filter_var($this->photo_path, FILTER_VALIDATE_URL) || str_starts_with($this->photo_path, '/')) {
             return $this->photo_path;
         }
 
