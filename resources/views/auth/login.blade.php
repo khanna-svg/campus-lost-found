@@ -48,7 +48,7 @@
                 name="email" 
                 type="email" 
                 value="{{ old('email') }}" 
-                placeholder="student@school.edu"
+                placeholder="user@gmail.com"
                 required 
                 autofocus 
                 autocomplete="email"

@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Administrator Account
-        $admin = User::firstOrNew(['email' => 'admin@sac.edu.ph']);
+        $admin = User::firstOrNew(['email' => 'admin@gmail.com']);
         $admin->name = 'Campus Administrator';
         $admin->password = Hash::make('ryan123');
         $admin->role = UserRole::Admin;
@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
         $student->save();
 
         // 3. Secondary Student / User Account
-        $user2 = User::firstOrNew(['email' => 'user@sac.edu.ph']);
+        $user2 = User::firstOrNew(['email' => 'user@gmail.com']);
         $user2->name = 'SAC User';
         $user2->department = 'College of Computer Studies';
         $user2->password = Hash::make('ryan123');
