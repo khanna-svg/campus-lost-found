@@ -13,16 +13,10 @@ class ClaimApprovedMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    /**
-     * Create a new message instance.
-     */
     public function __construct(
         public ClaimRequest $claim
     ) {}
 
-    /**
-     * Get the message envelope.
-     */
     public function envelope(): Envelope
     {
         $itemName = $this->claim->foundItem->item_name ?? 'Item';
@@ -32,9 +26,6 @@ class ClaimApprovedMail extends Mailable
         );
     }
 
-    /**
-     * Get the message content definition.
-     */
     public function content(): Content
     {
         return new Content(
@@ -42,11 +33,9 @@ class ClaimApprovedMail extends Mailable
         );
     }
 
-    /**
-     * Get the attachments for the message.
-     */
     public function attachments(): array
     {
         return [];
     }
 }
+

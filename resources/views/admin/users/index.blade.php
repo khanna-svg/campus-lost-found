@@ -1,6 +1,6 @@
 <x-layouts.admin title="User Management">
     <div class="space-y-6">
-        {{-- Header & Create Button --}}
+
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900">User Account Management</h1>
@@ -15,7 +15,6 @@
             </button>
         </div>
 
-        {{-- Create User Modal / Box --}}
         <div id="create-user-modal" class="hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-4">Create Institutional Account</h2>
             <form method="POST" action="{{ route('admin.users.store') }}" class="grid gap-4 sm:grid-cols-2">
@@ -50,7 +49,6 @@
             </form>
         </div>
 
-        {{-- Search & Filters --}}
         <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
             <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-col sm:flex-row gap-3">
                 <input type="text" name="search" value="{{ $search }}" placeholder="Search by name, email, or ID..." class="flex-1 rounded-xl border-0 py-2 px-3 text-xs text-slate-900 ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-brand-600">
@@ -63,7 +61,6 @@
             </form>
         </div>
 
-        {{-- Users Table --}}
         <div class="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
@@ -114,7 +111,7 @@
                                 </td>
                                 <td class="py-3 px-4 text-right space-x-1">
                                     @if ($u->id !== auth()->id())
-                                        {{-- Toggle Active --}}
+
                                         <form method="POST" action="{{ route('admin.users.toggle-active', $u) }}" class="inline">
                                             @csrf
                                             <button type="submit" class="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-200">
@@ -122,7 +119,6 @@
                                             </button>
                                         </form>
 
-                                        {{-- Toggle Role --}}
                                         <form method="POST" action="{{ route('admin.users.toggle-role', $u) }}" class="inline">
                                             @csrf
                                             <button type="submit" class="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-200">
@@ -130,7 +126,6 @@
                                             </button>
                                         </form>
 
-                                        {{-- Reset Password --}}
                                         <form method="POST" action="{{ route('admin.users.reset-password', $u) }}" class="inline" onsubmit="return confirm('Generate a temporary password for this user?');">
                                             @csrf
                                             <button type="submit" class="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-200">
@@ -153,3 +148,4 @@
         </div>
     </div>
 </x-layouts.admin>
+

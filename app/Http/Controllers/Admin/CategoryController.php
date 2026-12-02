@@ -11,9 +11,7 @@ use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
-    /**
-     * List all categories with associated item statistics.
-     */
+
     public function index(): View
     {
         $categories = ItemCategory::withCount(['lostItems', 'foundItems'])
@@ -23,9 +21,6 @@ class CategoryController extends Controller
         return view('admin.categories.index', compact('categories'));
     }
 
-    /**
-     * Create a new item category.
-     */
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -51,9 +46,6 @@ class CategoryController extends Controller
         return back()->with('success', "Category '{$validated['name']}' created successfully.");
     }
 
-    /**
-     * Toggle active / inactive state of a category.
-     */
     public function toggleActive(ItemCategory $category): RedirectResponse
     {
         $category->is_active = ! $category->is_active;
@@ -64,3 +56,4 @@ class CategoryController extends Controller
         return back()->with('success', "Category '{$category->name}' has been {$state}.");
     }
 }
+

@@ -1,5 +1,6 @@
 @php
-    $toasts = [];
+
+$toasts = [];
     foreach (['success' => 'success', 'error' => 'error', 'warning' => 'warning', 'info' => 'info', 'status' => 'success'] as $key => $type) {
         if (session()->has($key)) {
             $toasts[] = ['type' => $type, 'message' => session($key)];
@@ -37,3 +38,4 @@
         </div>
     @endforeach
 </div>
+

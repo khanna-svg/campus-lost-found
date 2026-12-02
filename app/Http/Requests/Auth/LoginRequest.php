@@ -31,11 +31,6 @@ class LoginRequest extends FormRequest
         ];
     }
 
-    /**
-     * Try to log the user in. Rate limited per email + IP address.
-     * Wrong password, unknown email and deactivated account all produce the SAME
-     * message, so attackers cannot discover which emails exist.
-     */
     public function authenticate(): void
     {
         $this->ensureIsNotRateLimited();
@@ -77,3 +72,4 @@ class LoginRequest extends FormRequest
         return Str::transliterate(Str::lower($this->string('email')->toString()).'|'.$this->ip());
     }
 }
+

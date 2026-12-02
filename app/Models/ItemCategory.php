@@ -35,3 +35,4 @@ class ItemCategory extends Model
         return $this->hasMany(FoundItem::class, 'category_id');
     }
 }
+

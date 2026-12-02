@@ -13,9 +13,7 @@ use Illuminate\View\View;
 
 class NotificationController extends Controller
 {
-    /**
-     * Display the authenticated user's notification center.
-     */
+
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -29,7 +27,6 @@ class NotificationController extends Controller
 
         $notifications = $query->paginate(15)->withQueryString();
 
-        // Batch-check whether related records still exist so we never render broken 404 "View" buttons
         $items = $notifications->getCollection();
         $lostIds = $items->where('related_type', 'lost_item')->pluck('related_id')->filter()->unique();
         $foundIds = $items->where('related_type', 'found_item')->pluck('related_id')->filter()->unique();
@@ -54,9 +51,6 @@ class NotificationController extends Controller
         return view('notifications.index', compact('notifications', 'filter', 'unreadCount'));
     }
 
-    /**
-     * Mark a single notification as read and optionally navigate to its target resource.
-     */
     public function markAsRead(Request $request, AppNotification $notification): RedirectResponse|JsonResponse
     {
         if ($notification->user_id !== $request->user()->id) {
@@ -80,9 +74,6 @@ class NotificationController extends Controller
         return back()->with('success', 'Notification marked as read.');
     }
 
-    /**
-     * Mark all notifications for the authenticated user as read.
-     */
     public function markAllAsRead(Request $request): RedirectResponse
     {
         $request->user()->unreadNotifications()->update(['read_at' => now()]);
@@ -90,3 +81,4 @@ class NotificationController extends Controller
         return back()->with('success', 'All notifications marked as read.');
     }
 }
+

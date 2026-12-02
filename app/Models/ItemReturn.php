@@ -45,3 +45,4 @@ class ItemReturn extends Model
         return $this->belongsTo(User::class, 'recorded_by');
     }
 }
+

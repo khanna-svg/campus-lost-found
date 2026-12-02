@@ -47,3 +47,4 @@ class ProfileController extends Controller
         return redirect()->route('profile.show')->with('success', 'Password changed successfully.');
     }
 }
+

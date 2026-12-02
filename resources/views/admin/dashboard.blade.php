@@ -1,6 +1,6 @@
 <x-layouts.admin title="Dashboard">
     <div class="space-y-8">
-        {{-- Header & Direct Actions --}}
+
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-black tracking-tight text-zinc-900 sm:text-3xl">Administrative Dashboard</h1>
@@ -20,9 +20,8 @@
             </div>
         </div>
 
-        {{-- 4 Core Metric Cards (Requested by User) --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {{-- Card 1: Total Lost Items --}}
+
             <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Total Lost Items</span>
@@ -38,7 +37,6 @@
                 </div>
             </div>
 
-            {{-- Card 2: Total Found Items --}}
             <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Total Found Items</span>
@@ -54,7 +52,6 @@
                 </div>
             </div>
 
-            {{-- Card 3: Pending Claims --}}
             <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Pending Claims</span>
@@ -70,7 +67,6 @@
                 </div>
             </div>
 
-            {{-- Card 4: Successfully Returned Items --}}
             <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Returned Items</span>
@@ -87,7 +83,6 @@
             </div>
         </div>
 
-        {{-- Section 1: Pending Claims Awaiting Approval (With Email Notification Trigger) --}}
         <div class="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-zinc-100 pb-4">
                 <div>
@@ -124,9 +119,8 @@
                                 </div>
                             </div>
 
-                            {{-- Item Info & Ownership Proof --}}
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {{-- Left: Found Item Claimed --}}
+
                                 <div class="space-y-1.5">
                                     <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Claimed Belonging</span>
                                     <div class="flex items-center gap-3">
@@ -144,7 +138,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Right: Claimant Owner Description --}}
                                 <div class="space-y-1">
                                     <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Owner Description</span>
                                     <div class="rounded-xl bg-white p-3 border border-zinc-200 text-xs text-zinc-700 leading-relaxed">
@@ -153,14 +146,13 @@
                                 </div>
                             </div>
 
-                            {{-- Approval Actions with Office Pickup Message --}}
                             <div class="pt-2 border-t border-zinc-200/60 flex flex-wrap items-center justify-between gap-3">
                                 <div class="text-xs text-zinc-500">
                                     Office: <strong>Admin Office</strong> (Mon-Fri, 8:00 AM – 5:00 PM)
                                 </div>
 
                                 <div class="flex items-center gap-2">
-                                    {{-- Approve Claim Form (Sends Email) --}}
+
                                     <form method="POST" action="{{ route('admin.claims.approve', $claim) }}" class="inline">
                                         @csrf
                                         <input type="hidden" name="pickup_instructions" value="Your item is ready for pickup at the Admin Office. Please bring your School ID card.">
@@ -174,7 +166,6 @@
                                         </button>
                                     </form>
 
-                                    {{-- Reject Claim Button --}}
                                     <a href="{{ route('admin.claims.show', $claim) }}"
                                        class="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition">
                                         Review Details
@@ -195,7 +186,6 @@
             @endif
         </div>
 
-        {{-- Section 2: Approved Claims Ready for Handover at Office --}}
         <div class="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
             <div class="flex items-center justify-between border-b border-zinc-100 pb-4">
                 <div>
@@ -246,7 +236,6 @@
             @endif
         </div>
 
-        {{-- Section 3: Recent Reunited Items History --}}
         @if ($recentReturns->isNotEmpty())
             <div class="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
                 <h2 class="text-lg font-black tracking-tight text-zinc-900">Successfully Returned Belongings</h2>
@@ -276,3 +265,4 @@
         @endif
     </div>
 </x-layouts.admin>
+

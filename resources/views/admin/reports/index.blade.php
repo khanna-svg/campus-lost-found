@@ -1,6 +1,6 @@
 <x-layouts.admin title="Report Review Desk">
     <div class="space-y-6">
-        {{-- Header --}}
+
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900">Report Review Desk</h1>
@@ -9,7 +9,6 @@
                 </p>
             </div>
 
-            {{-- Type Switcher Pills --}}
             <div class="inline-flex rounded-xl bg-slate-100 p-1 ring-1 ring-slate-200">
                 <a href="{{ route('admin.reports.index', ['type' => 'found', 'status' => $status]) }}"
                    @class([
@@ -30,7 +29,6 @@
             </div>
         </div>
 
-        {{-- Status Filter Badges --}}
         <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3 text-xs">
             <span class="text-slate-400 font-medium">Status Filter:</span>
             @foreach (['pending_review' => 'Pending Review', 'approved' => 'Approved', 'all' => 'All Statuses'] as $k => $label)
@@ -45,7 +43,6 @@
             @endforeach
         </div>
 
-        {{-- Reports Table --}}
         <div class="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 overflow-hidden">
             @if ($reports->isNotEmpty())
                 <div class="overflow-x-auto">
@@ -109,3 +106,4 @@
         </div>
     </div>
 </x-layouts.admin>
+

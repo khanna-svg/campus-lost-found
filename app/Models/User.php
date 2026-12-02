@@ -11,18 +11,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+
     use HasFactory, HasUuids;
 
-    /**
-     * Mass assignable attributes.
-     *
-     * SECURITY: `role`, `is_active` and `must_change_password` are deliberately NOT
-     * listed here, so a forged form field can never promote a user to admin.
-     * They are only ever set explicitly in trusted server code.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'school_id',
         'name',
@@ -32,16 +23,12 @@ class User extends Authenticatable
         'phone',
     ];
 
-    /** Defaults mirror the database defaults so a new model is consistent before refresh. */
     protected $attributes = [
         'role' => 'user',
         'is_active' => true,
         'must_change_password' => false,
     ];
 
-    /**
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
@@ -59,7 +46,6 @@ class User extends Authenticatable
         ];
     }
 
-    /** The database requires lowercase emails, so normalise on write. */
     protected function email(): Attribute
     {
         return Attribute::make(
@@ -102,3 +88,4 @@ class User extends Authenticatable
         return $this->hasMany(AppNotification::class, 'user_id')->whereNull('read_at');
     }
 }
+

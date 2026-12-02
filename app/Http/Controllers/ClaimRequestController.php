@@ -18,9 +18,7 @@ use Illuminate\View\View;
 
 class ClaimRequestController extends Controller
 {
-    /**
-     * List claim requests submitted by or received by the authenticated user.
-     */
+
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -30,7 +28,6 @@ class ClaimRequestController extends Controller
             ->latest()
             ->paginate(10);
 
-        // Claims received on items reported found by this user
         $receivedClaims = ClaimRequest::whereHas('foundItem', function ($query) use ($user) {
                 $query->where('user_id', $user->id);
             })
@@ -41,32 +38,25 @@ class ClaimRequestController extends Controller
         return view('claims.index', compact('claims', 'receivedClaims'));
     }
 
-    /**
-     * Show form to initiate a claim for a specific found item.
-     */
     public function create(Request $request, FoundItem $foundItem): View|RedirectResponse
     {
         $user = $request->user();
 
-        // Guard against administrators submitting claims
         if ($user->isAdmin()) {
             return redirect()->route('admin.claims.index')
                 ->with('error', 'Administrators verify claims and cannot file claim requests.');
         }
 
-        // 1. Guard against claiming own report
         if ($foundItem->user_id === $user->id) {
             return redirect()->route('found-items.show', $foundItem)
                 ->with('error', 'You cannot submit a claim on an item that you reported finding.');
         }
 
-        // 2. Guard against non-approved items
         if ($foundItem->status !== FoundItemStatus::Approved) {
             return redirect()->route('found-items.show', $foundItem)
                 ->with('error', 'This item is not currently available for claim submission.');
         }
 
-        // 3. Guard against duplicate active claims
         $existingClaim = ClaimRequest::where('found_item_id', $foundItem->id)
             ->where('claimant_id', $user->id)
             ->whereIn('status', [
@@ -81,7 +71,6 @@ class ClaimRequestController extends Controller
                 ->with('info', 'You already have an active claim in progress for this item.');
         }
 
-        // 4. Fetch claimant's own lost item reports that match or can be linked
         $myLostItems = $user->lostItems()
             ->whereIn('status', [LostItemStatus::PendingReview, LostItemStatus::Approved])
             ->latest()
@@ -90,9 +79,6 @@ class ClaimRequestController extends Controller
         return view('claims.create', compact('foundItem', 'myLostItems'));
     }
 
-    /**
-     * Store newly submitted claim with proof description and optional private evidence.
-     */
     public function store(
         StoreClaimRequest $request,
         SupabaseStorageService $storage,
@@ -123,10 +109,8 @@ class ClaimRequestController extends Controller
             'status' => ClaimRequestStatus::Pending,
         ]);
 
-        // Load foundItem relationship
         $claim->load('foundItem');
 
-        // Notify admins and/or finder of new claim
         $notifications->claimReceived($claim);
 
         $successMsg = $claim->foundItem->isKeptByFinder()
@@ -136,14 +120,10 @@ class ClaimRequestController extends Controller
         return redirect()->route('claims.show', $claim)->with('success', $successMsg);
     }
 
-    /**
-     * Display a single claim request and its verification status.
-     */
     public function show(Request $request, ClaimRequest $claim): View
     {
         $user = $request->user();
 
-        // Claimant, Finder, or Admin
         $isClaimant = $claim->claimant_id === $user->id;
         $isFinder = $claim->foundItem->user_id === $user->id;
         $isAdmin = $user->isAdmin();
@@ -157,9 +137,6 @@ class ClaimRequestController extends Controller
         return view('claims.show', compact('claim', 'isClaimant', 'isFinder', 'isAdmin'));
     }
 
-    /**
-     * Claimant response to an information request.
-     */
     public function respond(
         Request $request,
         ClaimRequest $claim,
@@ -188,7 +165,6 @@ class ClaimRequestController extends Controller
             'status' => ClaimRequestStatus::UnderReview,
         ]);
 
-        // Notify finder if item is kept by finder
         if ($claim->foundItem->isKeptByFinder()) {
             $notifications->send(
                 $claim->foundItem->user_id,
@@ -204,9 +180,6 @@ class ClaimRequestController extends Controller
             ->with('success', 'Your response has been submitted and your claim is now under review.');
     }
 
-    /**
-     * Finder approves claim and provides meetup / retrieval instructions.
-     */
     public function finderApprove(
         Request $request,
         ClaimRequest $claim,
@@ -254,9 +227,6 @@ class ClaimRequestController extends Controller
             ->with('success', 'Claim approved! The claimant has been notified with your meetup instructions.');
     }
 
-    /**
-     * Finder requests additional details from claimant.
-     */
     public function finderRequestInfo(
         Request $request,
         ClaimRequest $claim,
@@ -283,9 +253,6 @@ class ClaimRequestController extends Controller
             ->with('success', 'Information request sent to the claimant.');
     }
 
-    /**
-     * Finder rejects claim.
-     */
     public function finderReject(
         Request $request,
         ClaimRequest $claim,
@@ -312,9 +279,6 @@ class ClaimRequestController extends Controller
             ->with('success', 'Claim has been rejected.');
     }
 
-    /**
-     * Finder records physical return / handover to owner.
-     */
     public function finderRecordReturn(
         Request $request,
         ClaimRequest $claim,
@@ -366,3 +330,4 @@ class ClaimRequestController extends Controller
             ->with('success', 'Item handover successfully recorded! This item is now marked as returned to its owner.');
     }
 }
+

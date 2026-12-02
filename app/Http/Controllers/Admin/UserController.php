@@ -15,9 +15,7 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    /**
-     * Browse campus user accounts.
-     */
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('search', ''));
@@ -43,9 +41,6 @@ class UserController extends Controller
         return view('admin.users.index', compact('users', 'search', 'role'));
     }
 
-    /**
-     * Create a new campus user account.
-     */
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -71,9 +66,6 @@ class UserController extends Controller
             ->with('success', "Account created for {$user->name}. Temporary Password: {$temporaryPassword}");
     }
 
-    /**
-     * Toggle active/deactivated state of an account.
-     */
     public function toggleActive(Request $request, User $user): RedirectResponse
     {
         if ($user->id === $request->user()->id) {
@@ -88,9 +80,6 @@ class UserController extends Controller
         return back()->with('success', "Account for {$user->name} has been {$action}.");
     }
 
-    /**
-     * Toggle user/admin role.
-     */
     public function toggleRole(Request $request, User $user): RedirectResponse
     {
         if ($user->id === $request->user()->id) {
@@ -103,9 +92,6 @@ class UserController extends Controller
         return back()->with('success', "Role for {$user->name} updated to {$user->role->label()}.");
     }
 
-    /**
-     * Reset a user's password with a new temporary password.
-     */
     public function resetPassword(Request $request, User $user): RedirectResponse
     {
         $tempPassword = Str::random(10) . 'A1!';
@@ -117,3 +103,4 @@ class UserController extends Controller
         return back()->with('success', "Temporary password generated for {$user->name}: {$tempPassword}");
     }
 }
+

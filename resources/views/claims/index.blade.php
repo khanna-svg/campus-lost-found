@@ -1,6 +1,6 @@
 <x-layouts.app title="My Ownership Claims">
     <div class="mx-auto max-w-5xl space-y-8">
-        {{-- Header --}}
+
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">Claims Management</h1>
@@ -13,7 +13,6 @@
             </a>
         </div>
 
-        {{-- Interactive Tabs --}}
         <div class="flex items-center gap-2 border-b border-zinc-200 pb-3" role="tablist">
             <button type="button"
                     onclick="switchClaimsTab('submitted')"
@@ -27,8 +26,9 @@
                     class="rounded-xl bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-200 transition">
                 Claims on Items I Found ({{ $receivedClaims->count() }})
                 @php
-                    $pendingReceived = $receivedClaims->whereIn('status.value', ['pending', 'under_review'])->count();
-                @endphp
+
+$pendingReceived = $receivedClaims->whereIn('status.value', ['pending', 'under_review'])->count();
+@endphp
                 @if ($pendingReceived > 0)
                     <span class="ml-1.5 inline-flex items-center rounded-full bg-black text-white px-2 py-0.5 text-[10px] font-bold">
                         {{ $pendingReceived }} new
@@ -37,14 +37,13 @@
             </button>
         </div>
 
-        {{-- Tab 1: Claims I Submitted --}}
         <div id="claims-tab-submitted" class="space-y-4">
             @if ($claims->isNotEmpty())
                 <div class="space-y-4">
                     @foreach ($claims as $claim)
                         <div class="rounded-2xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-zinc-200 hover:shadow-md transition space-y-4">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                {{-- Item Info --}}
+
                                 <div class="flex items-center gap-4">
                                     @if ($claim->foundItem->photo_url)
                                         <img src="{{ $claim->foundItem->photo_url }}" alt="{{ $claim->foundItem->item_name }}"
@@ -83,7 +82,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Status Badge & Action --}}
                                 <div class="flex items-center gap-3 sm:self-center">
                                     <x-status-badge :status="$claim->status" />
                                     <a href="{{ route('claims.show', $claim) }}" class="rounded-xl bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-zinc-800 ring-1 ring-inset ring-zinc-200 hover:bg-zinc-200 transition">
@@ -92,7 +90,6 @@
                                 </div>
                             </div>
 
-                            {{-- Action Callout Banners depending on status --}}
                             @if ($claim->status->value === 'additional_information_required')
                                 <div class="rounded-xl border border-zinc-300 bg-zinc-100 p-3.5 flex items-center justify-between gap-3 text-xs text-zinc-900">
                                     <div class="flex items-center gap-2">
@@ -130,14 +127,13 @@
             @endif
         </div>
 
-        {{-- Tab 2: Claims Received on Items I Found --}}
         <div id="claims-tab-received" class="hidden space-y-4">
             @if ($receivedClaims->isNotEmpty())
                 <div class="space-y-4">
                     @foreach ($receivedClaims as $claim)
                         <div class="rounded-2xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-zinc-200 hover:shadow-md transition space-y-4">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                {{-- Item Info --}}
+
                                 <div class="flex items-center gap-4">
                                     @if ($claim->foundItem->photo_url)
                                         <img src="{{ $claim->foundItem->photo_url }}" alt="{{ $claim->foundItem->item_name }}"
@@ -176,7 +172,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Status Badge & Action --}}
                                 <div class="flex items-center gap-3 sm:self-center">
                                     <x-status-badge :status="$claim->status" />
                                     <a href="{{ route('claims.show', $claim) }}" class="rounded-xl bg-black px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-zinc-800 transition">
@@ -216,3 +211,4 @@
         }
     </script>
 </x-layouts.app>
+

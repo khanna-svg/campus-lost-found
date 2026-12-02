@@ -83,9 +83,6 @@ class FoundItem extends Model
         return $this->hasOne(ItemReturn::class, 'found_item_id');
     }
 
-    /**
-     * Helper to get public photo URL from Supabase Storage bucket.
-     */
     public function getPhotoUrlAttribute(): ?string
     {
         if (! $this->photo_path || $this->photo_path === 'placeholder.jpg') {
@@ -102,3 +99,4 @@ class FoundItem extends Model
         return "{$base}/storage/v1/object/public/{$bucket}/" . ltrim($this->photo_path, '/');
     }
 }
+

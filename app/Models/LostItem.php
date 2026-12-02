@@ -82,3 +82,4 @@ class LostItem extends Model
         return "{$base}/storage/v1/object/public/{$bucket}/" . ltrim($this->photo_path, '/');
     }
 }
+

@@ -15,9 +15,7 @@ use Illuminate\View\View;
 
 class ClaimVerificationController extends Controller
 {
-    /**
-     * Browse submitted claims across the campus.
-     */
+
     public function index(Request $request): View
     {
         $status = $request->query('status', 'pending');
@@ -41,9 +39,6 @@ class ClaimVerificationController extends Controller
         return view('admin.claims.index', compact('claims', 'status', 'counts'));
     }
 
-    /**
-     * Show claim verification dossier (comparing proof against private characteristics).
-     */
     public function show(ClaimRequest $claim): View
     {
         $claim->load([
@@ -59,9 +54,6 @@ class ClaimVerificationController extends Controller
         return view('admin.claims.show', compact('claim'));
     }
 
-    /**
-     * Move claim status to under_review.
-     */
     public function underReview(Request $request, ClaimRequest $claim): RedirectResponse
     {
         $claim->update([
@@ -73,9 +65,6 @@ class ClaimVerificationController extends Controller
         return back()->with('success', 'Claim status updated to Under Review.');
     }
 
-    /**
-     * Ask the claimant for additional verifying information.
-     */
     public function requestInfo(Request $request, ClaimRequest $claim, NotificationService $notifications): RedirectResponse
     {
         $validated = $request->validate([
@@ -94,9 +83,6 @@ class ClaimVerificationController extends Controller
         return back()->with('success', 'Request for additional information dispatched to claimant.');
     }
 
-    /**
-     * Approve claim.
-     */
     public function approve(Request $request, ClaimRequest $claim, NotificationService $notifications): RedirectResponse
     {
         if (in_array($claim->status, [ClaimRequestStatus::Approved, ClaimRequestStatus::Completed])) {
@@ -115,7 +101,7 @@ class ClaimVerificationController extends Controller
         $pickupInstructions = trim((string) $request->input('pickup_instructions', ''));
 
         DB::transaction(function () use ($request, $claim, $pickupInstructions, $notifications) {
-            // Update claim
+
             $claim->update([
                 'status' => ClaimRequestStatus::Approved,
                 'approved_by' => $request->user()->id,
@@ -123,7 +109,6 @@ class ClaimVerificationController extends Controller
                 'pickup_instructions' => $pickupInstructions !== '' ? $pickupInstructions : null,
             ]);
 
-            // Mark found item as claimed (trigger requires approved claim)
             $claim->foundItem()->update([
                 'status' => FoundItemStatus::Claimed,
             ]);
@@ -134,9 +119,6 @@ class ClaimVerificationController extends Controller
         return back()->with('success', 'Claim approved! Item marked as claimed and claimant notified.');
     }
 
-    /**
-     * Reject claim.
-     */
     public function reject(Request $request, ClaimRequest $claim, NotificationService $notifications): RedirectResponse
     {
         $validated = $request->validate([
@@ -155,9 +137,6 @@ class ClaimVerificationController extends Controller
         return back()->with('success', 'Claim has been rejected.');
     }
 
-    /**
-     * Record physical hand-over of the item at campus security.
-     */
     public function recordReturn(Request $request, ClaimRequest $claim, NotificationService $notifications): RedirectResponse
     {
         if ($claim->status !== ClaimRequestStatus::Approved) {
@@ -172,7 +151,7 @@ class ClaimVerificationController extends Controller
         ]);
 
         DB::transaction(function () use ($request, $claim, $validated, $notifications) {
-            // 1. Create Return Record
+
             $return = ItemReturn::create([
                 'claim_request_id' => $claim->id,
                 'found_item_id' => $claim->found_item_id,
@@ -185,21 +164,19 @@ class ClaimVerificationController extends Controller
                 'returned_at' => now(),
             ]);
 
-            // 2. Mark found item as returned (trigger requires item_returns record)
             $claim->foundItem()->update([
                 'status' => FoundItemStatus::Returned,
             ]);
 
-            // 3. Mark claim as completed (trigger requires item_returns record)
             $claim->update([
                 'status' => ClaimRequestStatus::Completed,
                 'completed_at' => now(),
             ]);
 
-            // 4. Send hand-over notifications
             $notifications->itemReturned($return);
         });
 
         return back()->with('success', 'Physical return recorded successfully! Item marked as Returned.');
     }
 }
+

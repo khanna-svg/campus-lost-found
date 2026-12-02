@@ -12,7 +12,6 @@
             </p>
         </div>
 
-        {{-- Crucial Security Notice Banner (Monochrome High-Contrast) --}}
         <div class="rounded-2xl border border-zinc-300 bg-zinc-100/75 p-5 text-zinc-900 shadow-sm">
             <div class="flex gap-3.5">
                 <div class="shrink-0 text-zinc-900">
@@ -35,7 +34,6 @@
             <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 sm:p-8 space-y-6">
                 <h2 class="text-base font-semibold text-zinc-900 border-b border-zinc-100 pb-3">Public Item Information</h2>
 
-                {{-- Item Name & Category --}}
                 <div class="grid gap-5 sm:grid-cols-2">
                     <x-form.input
                         name="item_name"
@@ -68,7 +66,6 @@
                     </div>
                 </div>
 
-                {{-- Date Found & Location Found --}}
                 <div class="grid gap-5 sm:grid-cols-2">
                     <x-form.input
                         name="date_found"
@@ -86,7 +83,6 @@
                     />
                 </div>
 
-                {{-- Item Possession / Custody --}}
                 <div class="space-y-2 pt-2 border-t border-zinc-100">
                     <label class="block text-sm font-medium text-zinc-700">
                         Item Possession / Custody <span class="text-zinc-900 font-bold">*</span>
@@ -117,7 +113,6 @@
                     </div>
                 </div>
 
-                {{-- General Public Description --}}
                 <div>
                     <label for="public_description" class="mb-1.5 block text-sm font-medium text-zinc-700">
                         General Description (Public) <span class="text-zinc-900 font-bold" aria-hidden="true">*</span>
@@ -138,7 +133,6 @@
                     @enderror
                 </div>
 
-                {{-- Item Photograph (Interactive Preview & Drag-Drop Uploader) --}}
                 <x-form.image-upload
                     name="photo"
                     id="photo"
@@ -148,7 +142,6 @@
                 />
             </div>
 
-            {{-- Private Verification Section --}}
             <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 sm:p-8 space-y-6">
                 <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
                     <h2 class="text-base font-semibold text-zinc-900">Verification & Confidential Details</h2>
@@ -157,7 +150,6 @@
                     </span>
                 </div>
 
-                {{-- Private Identifying Details --}}
                 <div>
                     <label for="private_details" class="mb-1.5 block text-sm font-medium text-zinc-700">
                         Private Identifying Characteristics <span class="text-zinc-900 font-bold" aria-hidden="true">*</span>
@@ -178,7 +170,6 @@
                     @enderror
                 </div>
 
-                {{-- Additional Remarks --}}
                 <div>
                     <label for="remarks" class="mb-1.5 block text-sm font-medium text-zinc-700">
                         Additional Remarks (Optional)
@@ -196,7 +187,6 @@
                 </div>
             </div>
 
-            {{-- Submission Buttons --}}
             <div class="flex items-center justify-end gap-3 pt-2">
                 <a href="{{ route('dashboard') }}" class="rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 transition">
                     Cancel
@@ -208,3 +198,4 @@
         </form>
     </div>
 </x-layouts.app>
+

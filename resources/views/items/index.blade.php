@@ -1,6 +1,6 @@
 <x-layouts.app title="Campus Belongings · Directory">
     <div class="mx-auto max-w-7xl space-y-6">
-        {{-- Header Section (Matching Reference Image) --}}
+
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
             <div>
                 <h1 class="text-3xl font-black tracking-tight text-zinc-900 sm:text-4xl">Lost &amp; Found</h1>
@@ -15,11 +15,10 @@
             </a>
         </div>
 
-        {{-- Filter & Search Row (Matching Reference Image) --}}
         <form method="GET" action="{{ route('items.index') }}" class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-            {{-- Left: Filter Selectors (Type & Status) --}}
+
             <div class="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5 w-full sm:w-auto">
-                {{-- Type Filter Dropdown --}}
+
                 <div class="relative w-full sm:w-40">
                     <select name="type"
                             onchange="this.form.submit()"
@@ -35,7 +34,6 @@
                     </div>
                 </div>
 
-                {{-- Status Filter Dropdown --}}
                 <div class="relative w-full sm:w-40">
                     <select name="status"
                             onchange="this.form.submit()"
@@ -52,7 +50,6 @@
                 </div>
             </div>
 
-            {{-- Right: Search Input & Black Search Button --}}
             <div class="flex items-center gap-2 flex-1 lg:max-w-md">
                 <div class="relative flex-1">
                     <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-400">
@@ -76,7 +73,6 @@
                     @endif
                 </div>
 
-                {{-- Solid Black Search Button --}}
                 <button type="submit"
                         class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-black px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-zinc-800">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -87,10 +83,10 @@
             </div>
         </form>
 
-        {{-- Active Filters Strip --}}
         @php
-            $hasActiveFilters = ($search !== '') || ($type !== 'all') || (!empty($status) && $status !== 'all');
-        @endphp
+
+$hasActiveFilters = ($search !== '') || ($type !== 'all') || (!empty($status) && $status !== 'all');
+@endphp
         @if ($hasActiveFilters)
             <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
                 <span>Active filters:</span>
@@ -116,7 +112,6 @@
             </div>
         @endif
 
-        {{-- Items Grid (3 Columns) --}}
         @if ($items->isNotEmpty())
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($items as $item)
@@ -124,7 +119,6 @@
                 @endforeach
             </div>
 
-            {{-- Pagination Links --}}
             <div class="pt-6">
                 {{ $items->links() }}
             </div>
@@ -159,10 +153,9 @@
         @endif
     </div>
 
-    {{-- MODAL 1: ITEM DETAILS (Matching Reference Image 1 & 2) --}}
     <div id="item-details-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeItemModal();">
         <div class="relative w-full max-w-xl rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-zinc-200 my-8 max-h-[90vh] overflow-y-auto space-y-6">
-            {{-- Modal Header --}}
+
             <div class="flex items-center justify-between pb-3 border-b border-zinc-200">
                 <h3 class="text-xl font-bold tracking-tight text-zinc-900">Item Details</h3>
                 <button type="button"
@@ -175,12 +168,10 @@
                 </button>
             </div>
 
-            {{-- Image Display Area --}}
             <div id="modal-image-container" class="relative overflow-hidden rounded-2xl bg-zinc-50 border border-zinc-200 flex items-center justify-center p-2 max-h-80 hidden">
                 <img id="modal-item-photo" src="" alt="" class="max-h-72 w-full object-contain rounded-xl">
             </div>
 
-            {{-- No Image Fallback Box (Dashed box matching reference) --}}
             <div id="modal-no-image-box" class="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-zinc-200 bg-zinc-50/50 p-12 text-center min-h-[220px]">
                 <svg class="h-12 w-12 text-zinc-300 stroke-[1.4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
@@ -189,13 +180,11 @@
                 <span class="mt-2 text-xs font-semibold text-zinc-400">No images provided</span>
             </div>
 
-            {{-- Badges Row --}}
             <div class="flex flex-wrap items-center gap-2">
                 <span id="modal-badge-type" class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"></span>
                 <span id="modal-badge-status" class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"></span>
             </div>
 
-            {{-- Title & Posted Date --}}
             <div>
                 <h4 id="modal-item-title" class="text-2xl font-black text-zinc-900 tracking-tight"></h4>
                 <div class="mt-1 flex items-center gap-1.5 text-xs text-zinc-500 font-medium">
@@ -206,10 +195,9 @@
                 </div>
             </div>
 
-            {{-- 2x2 Meta Grid (Matching Reference Image 2) --}}
             <div class="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {{-- Location --}}
+
                     <div class="flex items-start gap-3">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 shadow-2xs">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -223,7 +211,6 @@
                         </div>
                     </div>
 
-                    {{-- Posted By --}}
                     <div class="flex items-start gap-3">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 shadow-2xs">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -236,7 +223,6 @@
                         </div>
                     </div>
 
-                    {{-- Date Found / Lost --}}
                     <div class="flex items-start gap-3">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 shadow-2xs">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -249,7 +235,6 @@
                         </div>
                     </div>
 
-                    {{-- Contact Info --}}
                     <div class="flex items-start gap-3">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 shadow-2xs">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -264,7 +249,6 @@
                 </div>
             </div>
 
-            {{-- Description Section --}}
             <div class="space-y-2">
                 <div class="flex items-center gap-2 text-base font-bold text-zinc-900">
                     <svg class="h-4 w-4 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -275,7 +259,6 @@
                 <div id="modal-item-description" class="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-5 text-sm leading-relaxed text-zinc-700 whitespace-pre-line"></div>
             </div>
 
-            {{-- Inline "I Found This Item" Form (Shown when finder clicks button on someone else's Lost Item) --}}
             @if (auth()->check() && ! auth()->user()->isAdmin())
                 <form id="modal-notify-found-form" method="POST" action="" class="hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-4 space-y-3">
                     @csrf
@@ -314,17 +297,15 @@
                 </form>
             @endif
 
-            {{-- Modal Actions Footer --}}
             <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    {{-- Resolve Button (Authorized Poster or Admin) --}}
+
                     <form id="modal-resolve-form" method="POST" action="" class="hidden">
                         @csrf
                         @method('PATCH')
                         <button type="submit" id="modal-resolve-btn" class="rounded-xl px-4 py-2 text-xs font-bold shadow-xs transition"></button>
                     </form>
 
-                    {{-- Claim Button (Regular Students on other people's found items, strictly non-admin) --}}
                     @if (auth()->check() && ! auth()->user()->isAdmin())
                         <a id="modal-claim-btn" href="#" class="hidden items-center gap-1.5 rounded-xl bg-black px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-zinc-800 transition">
                             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
@@ -333,7 +314,6 @@
                             Claim this item
                         </a>
 
-                        {{-- "I Found This Item" Button (Regular Students on other people's unresolved lost items) --}}
                         <button type="button"
                                 id="modal-notify-found-btn"
                                 onclick="toggleModalNotifyFoundForm(true)"
@@ -346,7 +326,6 @@
                     @endif
                 </div>
 
-                {{-- Single Clean Close Button --}}
                 <button type="button" onclick="closeItemModal()" class="text-xs font-semibold text-zinc-500 hover:text-black transition cursor-pointer">
                     Close
                 </button>
@@ -354,10 +333,9 @@
         </div>
     </div>
 
-    {{-- MODAL 2: REPORT AN ITEM (Matching Reference Image 3, 4, 5) --}}
     <div id="report-item-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeReportModal();">
         <div class="relative w-full max-w-xl rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-zinc-200 my-8 max-h-[90vh] overflow-y-auto space-y-6">
-            {{-- Header with Close Button --}}
+
             <div class="flex items-center justify-between pb-3 border-b border-zinc-200">
                 <h3 class="text-xl font-bold tracking-tight text-zinc-900">Report an item</h3>
                 <button type="button"
@@ -373,7 +351,6 @@
             <form method="POST" action="{{ route('items.report.store') }}" enctype="multipart/form-data" class="space-y-6">
                 @csrf
 
-                {{-- 1. Item Details --}}
                 <div class="rounded-2xl bg-white p-5 border border-zinc-200 space-y-4">
                     <div class="flex items-center gap-1.5">
                         <h4 class="text-sm font-bold text-zinc-900">Item Details</h4>
@@ -384,7 +361,6 @@
                         </span>
                     </div>
 
-                    {{-- Item Type Radio --}}
                     <div class="space-y-1">
                         <label class="block text-xs font-bold text-zinc-700">Item Type</label>
                         <div class="flex items-center gap-6 pt-0.5">
@@ -399,7 +375,6 @@
                         </div>
                     </div>
 
-                    {{-- Item Possession (for Found items) --}}
                     <div id="modal-found-custody-section" class="hidden space-y-2 pt-2 border-t border-zinc-100">
                         <label class="block text-xs font-bold text-zinc-800">
                             Item Possession / Custody <span class="text-zinc-900">*</span>
@@ -422,7 +397,6 @@
                         </div>
                     </div>
 
-                    {{-- Title --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-800 mb-1">
                             Title <span class="text-zinc-900">*</span>
@@ -434,7 +408,6 @@
                                class="w-full rounded-xl border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black">
                     </div>
 
-                    {{-- Description --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-800 mb-1">
                             Description <span class="text-zinc-900">*</span>
@@ -446,7 +419,6 @@
                                   class="w-full rounded-xl border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black"></textarea>
                     </div>
 
-                    {{-- Location & Date --}}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-zinc-800 mb-1">Location</label>
@@ -467,7 +439,6 @@
                     </div>
                 </div>
 
-                {{-- 2. Images --}}
                 <div class="rounded-2xl bg-white p-5 border border-zinc-200 space-y-2">
                     <h4 class="text-sm font-bold text-zinc-900">Images</h4>
                     <p class="text-xs text-zinc-500">Optional. Up to 4 images.</p>
@@ -501,7 +472,6 @@
                     </div>
                 </div>
 
-                {{-- 3. Contact Information --}}
                 <div class="rounded-2xl bg-white p-5 border border-zinc-200 space-y-2">
                     <h4 class="text-sm font-bold text-zinc-900">Contact Information *</h4>
                     <input type="text"
@@ -512,7 +482,6 @@
                            class="w-full rounded-xl border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black">
                 </div>
 
-                {{-- Submit Button --}}
                 <div class="pt-2 border-t border-zinc-200 flex justify-end">
                     <button type="submit"
                             class="rounded-xl bg-black px-6 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-zinc-800">
@@ -523,10 +492,9 @@
         </div>
     </div>
 
-    {{-- Interactive Modal Scripts --}}
     <script>
         function openItemDetailsModal(item) {
-            // Set text & attributes
+
             document.getElementById('modal-item-title').textContent = item.item_name;
             document.getElementById('modal-item-description').textContent = item.description;
             document.getElementById('modal-item-location').textContent = item.location;
@@ -535,10 +503,8 @@
             document.getElementById('modal-contact-info').textContent = item.contact_info;
             document.getElementById('modal-posted-date').textContent = 'Posted on ' + item.posted_date;
 
-            // Date label
             document.getElementById('modal-date-label').textContent = item.item_type === 'found' ? 'DATE OF FINDING' : 'DATE LOST';
 
-            // Badges
             const typeBadge = document.getElementById('modal-badge-type');
             if (item.item_type === 'found') {
                 typeBadge.textContent = 'FOUND ITEM';
@@ -557,7 +523,6 @@
                 statusBadge.className = 'inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-700';
             }
 
-            // Image vs No-Image
             const imgContainer = document.getElementById('modal-image-container');
             const noImgBox = document.getElementById('modal-no-image-box');
             const photoEl = document.getElementById('modal-item-photo');
@@ -571,7 +536,6 @@
                 noImgBox.classList.remove('hidden');
             }
 
-            // Resolve button (Authorized poster or Admin)
             const resolveForm = document.getElementById('modal-resolve-form');
             const resolveBtn = document.getElementById('modal-resolve-btn');
             if (item.can_resolve && item.toggle_resolve_route) {
@@ -588,7 +552,6 @@
                 resolveForm.classList.add('hidden');
             }
 
-            // Claim button (Students only, never Admins)
             const claimBtn = document.getElementById('modal-claim-btn');
             if (claimBtn) {
                 if (item.can_claim && item.claim_route) {
@@ -602,7 +565,6 @@
                 }
             }
 
-            // "I Found This Item" button & form (Students on other people's unresolved lost items)
             const notifyFoundBtn = document.getElementById('modal-notify-found-btn');
             const notifyFoundForm = document.getElementById('modal-notify-found-form');
             if (notifyFoundForm) {
@@ -621,7 +583,6 @@
                 }
             }
 
-            // Display modal
             document.getElementById('item-details-modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
@@ -693,7 +654,6 @@
             document.getElementById('modal-dropzone-prompt').classList.remove('hidden');
         }
 
-        // Close on Escape key
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 closeItemModal();
@@ -702,3 +662,4 @@
         });
     </script>
 </x-layouts.app>
+

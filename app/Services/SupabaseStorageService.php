@@ -22,15 +22,6 @@ class SupabaseStorageService
         $this->evidenceBucket = (string) config('supabase.buckets.evidence', 'claim-evidence');
     }
 
-    /**
-     * Upload an item photograph or claim file directly to Supabase Storage.
-     *
-     * @param UploadedFile $file
-     * @param string|null $bucket Defaults to photos bucket
-     * @param string|null $folder e.g. 'lost' or 'found'
-     * @return string Path relative to bucket
-     * @throws Exception
-     */
     public function upload(UploadedFile $file, ?string $bucket = null, ?string $folder = null): string
     {
         $bucket = $bucket ?? $this->photosBucket;
@@ -53,9 +44,6 @@ class SupabaseStorageService
         return $path;
     }
 
-    /**
-     * Get the public URL for an object stored in a public bucket.
-     */
     public function publicUrl(string $path, ?string $bucket = null): string
     {
         if (filter_var($path, FILTER_VALIDATE_URL)) {
@@ -67,9 +55,6 @@ class SupabaseStorageService
         return "{$this->url}/storage/v1/object/public/{$bucket}/" . ltrim($path, '/');
     }
 
-    /**
-     * Generate a temporary signed URL for an object in a private bucket (e.g. claim-evidence).
-     */
     public function signedUrl(string $path, int $expiresIn = 3600, ?string $bucket = null): ?string
     {
         $bucket = $bucket ?? $this->evidenceBucket;
@@ -91,7 +76,6 @@ class SupabaseStorageService
             return null;
         }
 
-        // Supabase returns relative path starting with /object/sign/..., needs /storage/v1
         if (str_starts_with($signedUri, '/object/')) {
             return "{$this->url}/storage/v1" . $signedUri;
         }
@@ -99,9 +83,6 @@ class SupabaseStorageService
         return "{$this->url}" . $signedUri;
     }
 
-    /**
-     * Delete an object from a bucket.
-     */
     public function delete(string $path, ?string $bucket = null): bool
     {
         $bucket = $bucket ?? $this->photosBucket;
@@ -116,3 +97,4 @@ class SupabaseStorageService
         return $response->successful();
     }
 }
+

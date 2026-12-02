@@ -8,7 +8,8 @@
     'readonly' => false,
 ])
 @php
-    $id = $attributes->get('id', $name);
+
+$id = $attributes->get('id', $name);
     $hasError = $errors->has($name);
     $describedBy = trim(($hint ? "{$id}-hint " : '').($hasError ? "{$id}-error" : ''));
     $isSecret = $type === 'password';
@@ -44,3 +45,4 @@
         <p id="{{ $id }}-error" class="mt-1.5 text-sm text-red-600">{{ $message }}</p>
     @enderror
 </div>
+

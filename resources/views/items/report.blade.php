@@ -1,6 +1,6 @@
 <x-layouts.app title="Report an Item">
     <div class="mx-auto max-w-xl space-y-6">
-        {{-- Header with Close Button --}}
+
         <div class="flex items-center justify-between pb-2 border-b border-zinc-200">
             <h1 class="text-2xl font-bold tracking-tight text-zinc-900">Report an item</h1>
             <a href="{{ route('items.index') }}"
@@ -12,11 +12,9 @@
             </a>
         </div>
 
-        {{-- Form Container --}}
         <form method="POST" action="{{ route('items.report.store') }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
 
-            {{-- 1. Item Details Section --}}
             <div class="rounded-2xl bg-white p-6 shadow-xs border border-zinc-200 space-y-5">
                 <div class="flex items-center gap-1.5">
                     <h2 class="text-base font-bold text-zinc-900">Item Details</h2>
@@ -27,7 +25,6 @@
                     </span>
                 </div>
 
-                {{-- Item Type Radio Selector --}}
                 <div class="space-y-1.5">
                     <label class="block text-xs font-bold text-zinc-800">Item Type</label>
                     <div class="flex items-center gap-6 pt-1">
@@ -50,7 +47,6 @@
                     </div>
                 </div>
 
-                {{-- Item Possession (for Found items) --}}
                 <div id="found-custody-section" class="space-y-2 pt-2 border-t border-zinc-100 {{ ($defaultType ?? 'lost') === 'found' ? '' : 'hidden' }}">
                     <label class="block text-xs font-bold text-zinc-800">
                         Item Possession / Custody <span class="text-zinc-900">*</span>
@@ -81,7 +77,6 @@
                     </div>
                 </div>
 
-                {{-- Title --}}
                 <div>
                     <label for="title" class="block text-xs font-bold text-zinc-800 mb-1">
                         Title <span class="text-zinc-900">*</span>
@@ -98,7 +93,6 @@
                     @enderror
                 </div>
 
-                {{-- Description --}}
                 <div>
                     <label for="description" class="block text-xs font-bold text-zinc-800 mb-1">
                         Description <span class="text-zinc-900">*</span>
@@ -114,7 +108,6 @@
                     @enderror
                 </div>
 
-                {{-- Location & Date Grid --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="location" class="block text-xs font-bold text-zinc-800 mb-1">
@@ -149,7 +142,6 @@
                 </div>
             </div>
 
-            {{-- 2. Images Section --}}
             <div class="rounded-2xl bg-white p-6 shadow-xs border border-zinc-200 space-y-2">
                 <h2 class="text-base font-bold text-zinc-900">Images</h2>
                 <p class="text-xs text-zinc-500">Optional. Up to 4 images.</p>
@@ -186,7 +178,6 @@
                 @enderror
             </div>
 
-            {{-- 3. Contact Information Section --}}
             <div class="rounded-2xl bg-white p-6 shadow-xs border border-zinc-200 space-y-3">
                 <h2 class="text-base font-bold text-zinc-900">Contact Information *</h2>
                 <div>
@@ -203,7 +194,6 @@
                 </div>
             </div>
 
-            {{-- Footer Action Bar --}}
             <div class="pt-2 border-t border-zinc-200 flex justify-end">
                 <button type="submit"
                         class="rounded-xl bg-black px-6 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-black">
@@ -249,3 +239,4 @@
         });
     </script>
 </x-layouts.app>
+

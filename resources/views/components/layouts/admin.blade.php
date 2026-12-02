@@ -1,22 +1,22 @@
 @props(['title' => null])
 @php
-    $nav = [
+
+$nav = [
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'match' => 'admin.dashboard'],
         ['label' => 'Claims Management', 'route' => 'admin.claims.index', 'match' => 'admin.claims.*'],
         ['label' => 'Browse Directory', 'route' => 'items.index', 'match' => 'items.*'],
     ];
 @endphp
 <x-layouts.base :title="$title ? 'Admin · '.$title : 'Campus Lost & Found · Admin Portal'">
-    {{-- Top Header Navbar (Identical layout style to student/user side) --}}
+
     <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            {{-- Brand & Desktop Navigation --}}
+
             <div class="flex items-center gap-6">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center">
                     <x-brand-logo />
                 </a>
 
-                {{-- Desktop Navigation Links in Header --}}
                 <nav class="hidden items-center gap-1 sm:flex" aria-label="Admin Navigation">
                     @foreach ($nav as $item)
                         <a href="{{ route($item['route']) }}"
@@ -32,10 +32,9 @@
                 </nav>
             </div>
 
-            {{-- Right Header Actions: User Profile Dropdown --}}
             <div class="flex items-center gap-3">
                 @auth
-                    {{-- Profile Dropdown --}}
+
                     <div class="relative hidden sm:block" id="admin-user-menu-container">
                         <button type="button"
                                 id="admin-user-menu-button"
@@ -89,7 +88,6 @@
                     </div>
                 @endauth
 
-                {{-- Mobile Menu Hamburger --}}
                 <button type="button" data-nav-toggle="admin-mobile-menu" aria-expanded="false" aria-controls="admin-mobile-menu"
                         class="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 sm:hidden">
                     <span class="sr-only">Toggle menu</span>
@@ -100,7 +98,6 @@
             </div>
         </div>
 
-        {{-- Mobile dropdown menu --}}
         <div id="admin-mobile-menu" class="hidden border-t border-zinc-200 bg-white sm:hidden">
             @auth
                 <div class="border-b border-zinc-100 px-4 py-3 bg-zinc-50">
@@ -123,8 +120,8 @@
         </div>
     </header>
 
-    {{-- Main Admin View Container (Full width, max-w-7xl centered) --}}
     <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {{ $slot }}
     </main>
 </x-layouts.base>
+

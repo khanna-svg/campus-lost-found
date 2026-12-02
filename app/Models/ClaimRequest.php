@@ -72,11 +72,6 @@ class ClaimRequest extends Model
         return $this->hasOne(ItemReturn::class, 'claim_request_id');
     }
 
-    /**
-     * Generate temporary signed URLs for the claimant and admin to view evidence photos.
-     *
-     * @return array<int, string>
-     */
     public function getEvidenceUrlsAttribute(): array
     {
         if (empty($this->evidence_paths) || ! is_array($this->evidence_paths)) {
@@ -96,3 +91,4 @@ class ClaimRequest extends Model
         return $urls;
     }
 }
+

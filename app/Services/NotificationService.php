@@ -12,9 +12,7 @@ use App\Models\User;
 
 class NotificationService
 {
-    /**
-     * Dispatch a notification to a specific user.
-     */
+
     public function send(
         User|string $user,
         string $type,
@@ -25,7 +23,6 @@ class NotificationService
     ): AppNotification {
         $userId = $user instanceof User ? $user->id : $user;
 
-        // Ensure related_type and related_id are either both provided or both null (enforced by DB constraint)
         if (($relatedType === null && $relatedId !== null) || ($relatedType !== null && $relatedId === null)) {
             $relatedType = null;
             $relatedId = null;
@@ -41,9 +38,6 @@ class NotificationService
         ]);
     }
 
-    /**
-     * Broadcast a notification to all active campus administrators.
-     */
     public function notifyAdmins(
         string $type,
         string $title,
@@ -60,9 +54,6 @@ class NotificationService
         }
     }
 
-    /**
-     * 1. Report Approved
-     */
     public function reportApproved(LostItem|FoundItem $item): AppNotification
     {
         $isLost = $item instanceof LostItem;
@@ -78,9 +69,6 @@ class NotificationService
         );
     }
 
-    /**
-     * 2. Report Rejected
-     */
     public function reportRejected(LostItem|FoundItem $item, string $reason): AppNotification
     {
         $isLost = $item instanceof LostItem;
@@ -96,9 +84,6 @@ class NotificationService
         );
     }
 
-    /**
-     * 3. Report Correction Requested
-     */
     public function reportCorrectionRequested(LostItem|FoundItem $item, string $note): AppNotification
     {
         $isLost = $item instanceof LostItem;
@@ -114,15 +99,11 @@ class NotificationService
         );
     }
 
-    /**
-     * 4. New Claim Submitted (Notifies Finder if kept by finder, and Administrators)
-     */
     public function claimReceived(ClaimRequest $claim): void
     {
         $itemName = $claim->foundItem->item_name;
         $claimantName = $claim->claimant->name;
 
-        // If the item is in the finder's possession, notify the finder directly!
         if ($claim->foundItem->isKeptByFinder()) {
             $this->send(
                 $claim->foundItem->user_id,
@@ -134,7 +115,6 @@ class NotificationService
             );
         }
 
-        // Also notify administrators for system awareness
         $this->notifyAdmins(
             'claim_received',
             'New Claim Submitted · ' . $itemName,
@@ -144,9 +124,6 @@ class NotificationService
         );
     }
 
-    /**
-     * 5. Claim Approved (Notifies Claimant via in-app notification & email)
-     */
     public function claimApproved(ClaimRequest $claim): AppNotification
     {
         $itemName = $claim->foundItem->item_name;
@@ -156,7 +133,6 @@ class NotificationService
             ? "Your claim for '{$itemName}' was approved by the finder! Check the meetup instructions to retrieve your item."
             : "Your claim for '{$itemName}' was approved! Your item is secured and ready for pickup at the Admin Office. Please bring your school ID.";
 
-        // 1. In-App Notification
         $notification = $this->send(
             $claim->claimant_id,
             'claim_approved',
@@ -166,7 +142,6 @@ class NotificationService
             $claim->id
         );
 
-        // 2. Email Notification to Student
         if ($claim->claimant && $claim->claimant->email) {
             try {
                 \Illuminate\Support\Facades\Mail::to($claim->claimant->email)
@@ -179,9 +154,6 @@ class NotificationService
         return $notification;
     }
 
-    /**
-     * 6. Additional Information Required (Notifies Claimant)
-     */
     public function claimInfoRequired(ClaimRequest $claim, string $adminMessage): AppNotification
     {
         $itemName = $claim->foundItem->item_name;
@@ -198,9 +170,6 @@ class NotificationService
         );
     }
 
-    /**
-     * 7. Claim Rejected
-     */
     public function claimRejected(ClaimRequest $claim, string $reason): AppNotification
     {
         $itemName = $claim->foundItem->item_name;
@@ -217,16 +186,12 @@ class NotificationService
         );
     }
 
-    /**
-     * 8. Item Returned (Physical hand-over complete)
-     */
     public function itemReturned(ItemReturn $return): void
     {
         $itemName = $return->foundItem->item_name;
         $claimantId = $return->claimRequest->claimant_id;
         $finderId = $return->foundItem->user_id;
 
-        // Notify claimant
         $this->send(
             $claimantId,
             'item_returned',
@@ -236,7 +201,6 @@ class NotificationService
             $return->claim_request_id
         );
 
-        // Notify finder if different
         if ($finderId !== $claimantId) {
             $this->send(
                 $finderId,
@@ -249,9 +213,6 @@ class NotificationService
         }
     }
 
-    /**
-     * 9. Another User Found a Reported Lost Item (Direct Student-to-Student Return)
-     */
     public function lostItemFoundByUser(
         LostItem $lostItem,
         User $finder,
@@ -270,3 +231,4 @@ class NotificationService
         );
     }
 }
+

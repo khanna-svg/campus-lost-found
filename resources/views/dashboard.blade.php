@@ -1,6 +1,6 @@
 <x-layouts.app title="Student & Faculty Dashboard">
     <div class="space-y-8">
-        {{-- Hero / Welcome Section --}}
+
         <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
@@ -11,7 +11,6 @@
                 </p>
             </div>
 
-            {{-- Quick Actions --}}
             <div class="flex flex-wrap items-center gap-2.5">
                 <a href="{{ route('lost-items.create') }}"
                    class="inline-flex items-center gap-1.5 rounded-xl bg-black px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2">
@@ -39,7 +38,6 @@
             </div>
         </div>
 
-        {{-- Statistics Overview Cards (3 Cards) --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
             <x-stat-card
                 title="Active Lost Reports"
@@ -78,9 +76,8 @@
             </x-stat-card>
         </div>
 
-        {{-- Submissions & Activity Section with Interactive Tabs --}}
         <div class="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200">
-            {{-- Tab Headers --}}
+
             <div class="border-b border-zinc-200 px-6 pt-5">
                 <div class="flex flex-wrap items-center justify-between gap-4 pb-4">
                     <div>
@@ -107,7 +104,6 @@
                 </div>
             </div>
 
-            {{-- Tab 1: My Lost Reports --}}
             <div id="tab-lost" class="p-6">
                 @if ($recentLost->isEmpty())
                     <x-empty-state
@@ -165,7 +161,6 @@
                 @endif
             </div>
 
-            {{-- Tab 2: My Found Reports --}}
             <div id="tab-found" class="hidden p-6">
                 @if ($recentFound->isEmpty())
                     <x-empty-state
@@ -220,3 +215,4 @@
         </div>
     </div>
 </x-layouts.app>
+

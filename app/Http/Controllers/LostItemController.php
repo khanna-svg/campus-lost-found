@@ -16,9 +16,7 @@ use Illuminate\View\View;
 
 class LostItemController extends Controller
 {
-    /**
-     * Show the form for creating a new lost item report.
-     */
+
     public function create(): View
     {
         $categories = ItemCategory::where('is_active', true)->orderBy('name')->get();
@@ -26,9 +24,6 @@ class LostItemController extends Controller
         return view('lost-items.create', compact('categories'));
     }
 
-    /**
-     * Store a newly created lost item report in storage.
-     */
     public function store(StoreLostItemRequest $request, SupabaseStorageService $storage): RedirectResponse
     {
         $validated = $request->validated();
@@ -58,14 +53,10 @@ class LostItemController extends Controller
         return redirect()->route('dashboard')->with('success', 'Your lost item report has been submitted and is currently pending review by campus administration.');
     }
 
-    /**
-     * Display the specified lost item report.
-     */
     public function show(Request $request, LostItem $lostItem): View
     {
         $user = $request->user();
 
-        // Ensure user is authorized to view private identifying details (reporter or admin only)
         $isAuthorized = $user->isAdmin() || $lostItem->user_id === $user->id;
 
         $lostItem->load(['user', 'category']);
@@ -81,9 +72,6 @@ class LostItemController extends Controller
         return view('lost-items.show', compact('lostItem', 'isAuthorized', 'finderAlerts'));
     }
 
-    /**
-     * Allow another student who found a lost item to notify the owner directly for return.
-     */
     public function notifyFound(
         Request $request,
         LostItem $lostItem,
@@ -114,9 +102,6 @@ class LostItemController extends Controller
         return back()->with('success', "Owner notified! {$lostItem->user->name} has been sent your contact info and meetup message.");
     }
 
-    /**
-     * Toggle the resolved status of a lost item report.
-     */
     public function toggleResolve(Request $request, LostItem $lostItem): RedirectResponse
     {
         $user = $request->user();
@@ -144,3 +129,4 @@ class LostItemController extends Controller
         return back()->with('success', $message);
     }
 }
+

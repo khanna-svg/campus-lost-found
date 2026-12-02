@@ -1,6 +1,6 @@
 <x-layouts.app :title="'Claim ' . $foundItem->item_name">
     <div class="mx-auto max-w-3xl space-y-8">
-        {{-- Breadcrumb --}}
+
         <div>
             <nav class="flex items-center gap-2 text-xs font-medium text-zinc-500 mb-2">
                 <a href="{{ route('dashboard') }}" class="hover:text-black">Dashboard</a>
@@ -17,7 +17,6 @@
             </p>
         </div>
 
-        {{-- Item Being Claimed Summary --}}
         <div class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200">
             @if ($foundItem->photo_url)
                 <img src="{{ $foundItem->photo_url }}" alt="{{ $foundItem->item_name }}"
@@ -35,9 +34,6 @@
             </div>
         </div>
 
-
-
-        {{-- Item Custody Notice --}}
         @if ($foundItem->isKeptByFinder())
             <div class="rounded-2xl border border-purple-200 bg-purple-50/70 p-4 text-xs text-purple-950 flex items-start gap-3">
                 <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-purple-600 text-white font-bold shrink-0 text-xs">
@@ -64,7 +60,6 @@
             </div>
         @endif
 
-        {{-- Claim Submission Form --}}
         <form method="POST" action="{{ route('claims.store') }}" enctype="multipart/form-data" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 sm:p-8 space-y-6">
             @csrf
             <input type="hidden" name="found_item_id" value="{{ $foundItem->id }}">
@@ -75,7 +70,6 @@
                 </div>
             @endif
 
-            {{-- Optional Link to Existing Lost Item Report --}}
             @if ($myLostItems->isNotEmpty())
                 <div>
                     <label for="lost_item_id" class="block text-xs font-semibold uppercase tracking-wider text-zinc-700">
@@ -95,7 +89,6 @@
                 </div>
             @endif
 
-            {{-- Proof Description --}}
             <div>
                 <div class="flex items-center justify-between">
                     <label for="proof_description" class="block text-xs font-semibold uppercase tracking-wider text-zinc-700">
@@ -117,7 +110,6 @@
                 </p>
             </div>
 
-            {{-- Supporting Evidence Upload (Max 3 files) --}}
             <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-700">
                     Supporting Documents or Photos <span class="text-zinc-400 font-normal lowercase">(optional, up to 3 files)</span>
@@ -137,7 +129,6 @@
                 @enderror
             </div>
 
-            {{-- Buttons --}}
             <div class="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100">
                 <a href="{{ route('found-items.show', $foundItem) }}" class="rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 transition">
                     Cancel
@@ -149,3 +140,4 @@
         </form>
     </div>
 </x-layouts.app>
+

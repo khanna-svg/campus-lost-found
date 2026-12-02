@@ -1,6 +1,6 @@
 <x-layouts.app :title="$foundItem->item_name . ' · Item Details'">
     <div class="mx-auto max-w-2xl space-y-6">
-        {{-- Header matching reference --}}
+
         <div class="flex items-center justify-between pb-3 border-b border-zinc-200">
             <h1 class="text-2xl font-bold tracking-tight text-zinc-900">Item Details</h1>
             <a href="{{ route('items.index') }}"
@@ -12,9 +12,8 @@
             </a>
         </div>
 
-        {{-- Main Details Card --}}
         <div class="rounded-3xl bg-white p-6 sm:p-8 border border-zinc-200 shadow-xs space-y-6">
-            {{-- Image Box --}}
+
             @if ($foundItem->photo_url)
                 <div class="relative overflow-hidden rounded-2xl bg-zinc-50 border border-zinc-200 flex items-center justify-center p-2 max-h-96">
                     <img src="{{ $foundItem->photo_url }}"
@@ -32,7 +31,6 @@
                 <span class="mt-2 text-xs font-semibold text-zinc-400">No images provided</span>
             </div>
 
-            {{-- Badges Row --}}
             <div class="flex flex-wrap items-center gap-2">
                 <span class="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-600">
                     FOUND ITEM
@@ -57,7 +55,6 @@
                 @endif
             </div>
 
-            {{-- Title & Posted Date --}}
             <div>
                 <h2 class="text-2xl font-black text-zinc-900 tracking-tight">{{ $foundItem->item_name }}</h2>
                 <div class="mt-1.5 flex items-center gap-1.5 text-xs text-zinc-500 font-medium">
@@ -68,10 +65,9 @@
                 </div>
             </div>
 
-            {{-- 2x2 Metadata Grid --}}
             <div class="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {{-- Location --}}
+
                     <div class="flex items-start gap-3">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 shadow-2xs">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -85,7 +81,6 @@
                         </div>
                     </div>
 
-                    {{-- Posted By --}}
                     <div class="flex items-start gap-3">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 shadow-2xs">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -98,7 +93,6 @@
                         </div>
                     </div>
 
-                    {{-- Date of Finding --}}
                     <div class="flex items-start gap-3">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 shadow-2xs">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -111,7 +105,6 @@
                         </div>
                     </div>
 
-                    {{-- Contact Info --}}
                     <div class="flex items-start gap-3">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 shadow-2xs">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -126,7 +119,6 @@
                 </div>
             </div>
 
-            {{-- Description Section --}}
             <div class="space-y-2">
                 <div class="flex items-center gap-2 text-base font-bold text-zinc-900">
                     <svg class="h-4 w-4 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -139,7 +131,6 @@
                 </div>
             </div>
 
-            {{-- Incoming Claims on this Item (Visible to Finder & Admin) --}}
             @if (($foundItem->user_id === auth()->id() || (auth()->check() && auth()->user()->isAdmin())) && $foundItem->claimRequests->isNotEmpty())
                 <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 space-y-3">
                     <div class="flex items-center justify-between">
@@ -167,7 +158,6 @@
                 </div>
             @endif
 
-            {{-- Resolve Actions --}}
             @if ($isAuthorized)
                 <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
                     <form method="POST" action="{{ route('found-items.toggle-resolve', $foundItem) }}">
@@ -206,3 +196,4 @@
         </div>
     </div>
 </x-layouts.app>
+

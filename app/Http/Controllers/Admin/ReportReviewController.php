@@ -14,9 +14,7 @@ use Illuminate\View\View;
 
 class ReportReviewController extends Controller
 {
-    /**
-     * Browse pending and past reports.
-     */
+
     public function index(Request $request): View
     {
         $type = in_array($request->query('type'), ['lost', 'found']) ? $request->query('type') : 'found';
@@ -44,27 +42,18 @@ class ReportReviewController extends Controller
         return view('admin.reports.index', compact('reports', 'type', 'status', 'pendingCounts'));
     }
 
-    /**
-     * Show full lost item report details for administrator review.
-     */
     public function showLost(LostItem $lostItem): View
     {
         $lostItem->load(['user', 'category', 'reviewer']);
         return view('admin.reports.show-lost', compact('lostItem'));
     }
 
-    /**
-     * Show full found item report details for administrator review.
-     */
     public function showFound(FoundItem $foundItem): View
     {
         $foundItem->load(['user', 'category', 'reviewer']);
         return view('admin.reports.show-found', compact('foundItem'));
     }
 
-    /**
-     * Approve a lost item report.
-     */
     public function approveLost(Request $request, LostItem $lostItem, NotificationService $notifications): RedirectResponse
     {
         $lostItem->update([
@@ -81,9 +70,6 @@ class ReportReviewController extends Controller
             ->with('success', "Lost report for '{$lostItem->item_name}' approved and published.");
     }
 
-    /**
-     * Reject a lost item report.
-     */
     public function rejectLost(Request $request, LostItem $lostItem, NotificationService $notifications): RedirectResponse
     {
         $validated = $request->validate([
@@ -103,9 +89,6 @@ class ReportReviewController extends Controller
             ->with('success', "Lost report for '{$lostItem->item_name}' rejected.");
     }
 
-    /**
-     * Request corrections on a lost item report.
-     */
     public function correctLost(Request $request, LostItem $lostItem, NotificationService $notifications): RedirectResponse
     {
         $validated = $request->validate([
@@ -124,9 +107,6 @@ class ReportReviewController extends Controller
             ->with('success', 'Corrections requested from the reporter.');
     }
 
-    /**
-     * Approve a found item report.
-     */
     public function approveFound(Request $request, FoundItem $foundItem, NotificationService $notifications): RedirectResponse
     {
         $storageLocation = trim((string) $request->input('storage_location', ''));
@@ -146,9 +126,6 @@ class ReportReviewController extends Controller
             ->with('success', "Found report for '{$foundItem->item_name}' approved and published.");
     }
 
-    /**
-     * Reject a found item report.
-     */
     public function rejectFound(Request $request, FoundItem $foundItem, NotificationService $notifications): RedirectResponse
     {
         $validated = $request->validate([
@@ -169,9 +146,6 @@ class ReportReviewController extends Controller
             ->with('success', "Found report for '{$foundItem->item_name}' archived and rejected.");
     }
 
-    /**
-     * Request corrections on a found item report.
-     */
     public function correctFound(Request $request, FoundItem $foundItem, NotificationService $notifications): RedirectResponse
     {
         $validated = $request->validate([
@@ -190,3 +164,4 @@ class ReportReviewController extends Controller
             ->with('success', 'Corrections requested from the finder.');
     }
 }
+

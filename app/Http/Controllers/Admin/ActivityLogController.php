@@ -9,9 +9,7 @@ use Illuminate\View\View;
 
 class ActivityLogController extends Controller
 {
-    /**
-     * Display the append-only administrative audit log.
-     */
+
     public function index(Request $request): View
     {
         $action = $request->query('action', 'all');
@@ -27,3 +25,4 @@ class ActivityLogController extends Controller
         return view('admin.logs.index', compact('logs', 'action'));
     }
 }
+

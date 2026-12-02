@@ -14,9 +14,7 @@ use Illuminate\View\View;
 
 class FoundItemController extends Controller
 {
-    /**
-     * Show the form for reporting a found item.
-     */
+
     public function create(): View
     {
         $categories = ItemCategory::where('is_active', true)->orderBy('name')->get();
@@ -24,9 +22,6 @@ class FoundItemController extends Controller
         return view('found-items.create', compact('categories'));
     }
 
-    /**
-     * Store a newly reported found item.
-     */
     public function store(StoreFoundItemRequest $request, SupabaseStorageService $storage): RedirectResponse
     {
         $validated = $request->validated();
@@ -57,14 +52,10 @@ class FoundItemController extends Controller
         return redirect()->route('dashboard')->with('success', 'Found item reported successfully! It is now pending review and will be secured in the campus lost and found repository.');
     }
 
-    /**
-     * Display the specified found item report.
-     */
     public function show(Request $request, FoundItem $foundItem): View
     {
         $user = $request->user();
 
-        // Private details and remarks are strictly visible only to the finder or administrators
         $isAuthorized = $user->isAdmin() || $foundItem->user_id === $user->id;
 
         $foundItem->load(['user', 'category', 'claimRequests.claimant']);
@@ -72,9 +63,6 @@ class FoundItemController extends Controller
         return view('found-items.show', compact('foundItem', 'isAuthorized'));
     }
 
-    /**
-     * Toggle the resolved status of a found item report.
-     */
     public function toggleResolve(Request $request, FoundItem $foundItem): RedirectResponse
     {
         $user = $request->user();
@@ -95,7 +83,6 @@ class FoundItemController extends Controller
             $foundItem->status = FoundItemStatus::Returned;
             $foundItem->save();
 
-            // If an approved claim exists for this item, complete it as well
             $approvedClaim = $foundItem->claimRequests()
                 ->where('status', \App\Enums\ClaimRequestStatus::Approved)
                 ->first();
@@ -112,3 +99,4 @@ class FoundItemController extends Controller
         return back()->with('success', $message);
     }
 }
+

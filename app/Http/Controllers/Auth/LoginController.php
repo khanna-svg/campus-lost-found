@@ -20,7 +20,6 @@ class LoginController extends Controller
     {
         $request->authenticate();
 
-        // Prevents session fixation: a brand-new session id after every login.
         $request->session()->regenerate();
 
         $request->user()->forceFill(['last_login_at' => now()])->saveQuietly();
@@ -38,3 +37,4 @@ class LoginController extends Controller
         return redirect()->route('login')->with('success', 'You have been signed out.');
     }
 }
+

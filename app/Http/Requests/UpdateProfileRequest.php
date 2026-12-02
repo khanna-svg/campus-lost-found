@@ -4,10 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * Users may edit only their own contact details.
- * Email, school ID and role are managed by administrators and are NOT accepted here.
- */
 class UpdateProfileRequest extends FormRequest
 {
     public function authorize(): bool
@@ -31,3 +27,4 @@ class UpdateProfileRequest extends FormRequest
         ];
     }
 }
+

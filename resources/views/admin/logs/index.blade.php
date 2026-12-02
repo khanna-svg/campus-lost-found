@@ -1,6 +1,6 @@
 <x-layouts.admin title="Audit Trail">
     <div class="space-y-6">
-        {{-- Header --}}
+
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">System Audit Trail</h1>
             <p class="mt-1 text-sm text-slate-500">
@@ -8,7 +8,6 @@
             </p>
         </div>
 
-        {{-- Filter Bar --}}
         <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
             <form method="GET" action="{{ route('admin.logs.index') }}" class="flex items-center gap-3 text-xs">
                 <input type="text" name="action" value="{{ $action !== 'all' ? $action : '' }}" placeholder="Filter by action keyword (e.g. claim, report, user)..." class="flex-1 rounded-xl border-0 p-2 text-xs text-slate-900 ring-1 ring-inset ring-slate-300">
@@ -19,7 +18,6 @@
             </form>
         </div>
 
-        {{-- Audit Logs Table --}}
         <div class="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 overflow-hidden">
             @if ($logs->isNotEmpty())
                 <div class="overflow-x-auto">
@@ -75,3 +73,4 @@
         </div>
     </div>
 </x-layouts.admin>
+

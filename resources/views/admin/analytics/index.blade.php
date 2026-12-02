@@ -1,6 +1,6 @@
 <x-layouts.admin title="Analytics & Reports">
     <div class="space-y-8">
-        {{-- Header & CSV Export Bar --}}
+
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900">Analytics & Resolution Reports</h1>
@@ -21,7 +21,6 @@
             </div>
         </div>
 
-        {{-- Date Filter Bar --}}
         <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
             <form method="GET" action="{{ route('admin.analytics.index') }}" class="flex flex-col sm:flex-row items-end gap-3 text-xs">
                 <div>
@@ -43,7 +42,6 @@
             </form>
         </div>
 
-        {{-- 4 Big Metric Cards --}}
         <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
                 <span class="text-xs uppercase font-bold tracking-wider text-slate-400 block">Total Found Items</span>
@@ -67,7 +65,6 @@
             </div>
         </div>
 
-        {{-- Category Breakdown Grid --}}
         <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 space-y-4">
             <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">Item Category Distribution</h2>
             <div class="overflow-x-auto">
@@ -95,3 +92,4 @@
         </div>
     </div>
 </x-layouts.admin>
+

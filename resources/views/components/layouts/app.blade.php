@@ -1,6 +1,7 @@
 @props(['title' => null])
 @php
-    $nav = [
+
+$nav = [
         ['label' => 'Lost & Found', 'route' => 'items.index', 'match' => 'items.*'],
         ['label' => 'Report an item', 'route' => 'items.report.create', 'match' => 'items.report.*'],
     ];
@@ -37,11 +38,12 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                {{-- Notification Bell --}}
+
                 @auth
                     @php
-                        $navUnreadCount = auth()->user()->unreadNotifications()->count();
-                    @endphp
+
+$navUnreadCount = auth()->user()->unreadNotifications()->count();
+@endphp
                     <a href="{{ route('notifications.index') }}"
                        class="relative rounded-full p-2 text-zinc-600 hover:bg-zinc-100 hover:text-black transition focus:outline-none focus:ring-2 focus:ring-black"
                        title="Notification Center">
@@ -58,7 +60,7 @@
                 @endauth
 
                 @auth
-                    {{-- User Profile Dropdown --}}
+
                     <div class="relative hidden sm:block" id="user-menu-container">
                         <button type="button"
                                 id="user-menu-button"
@@ -117,7 +119,6 @@
                     </a>
                 @endauth
 
-                {{-- Mobile hamburger button --}}
                 <button type="button" data-nav-toggle="mobile-menu" aria-expanded="false" aria-controls="mobile-menu"
                         class="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 sm:hidden">
                     <span class="sr-only">Toggle menu</span>
@@ -126,7 +127,6 @@
             </div>
         </div>
 
-        {{-- Mobile dropdown menu --}}
         <div id="mobile-menu" class="hidden border-t border-zinc-200 bg-white sm:hidden">
             @auth
                 <div class="border-b border-zinc-100 px-4 py-3 bg-zinc-50">
@@ -160,3 +160,4 @@
         {{ $slot }}
     </main>
 </x-layouts.base>
+

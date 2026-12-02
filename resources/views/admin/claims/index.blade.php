@@ -1,6 +1,6 @@
 <x-layouts.admin title="Claims Management">
     <div class="space-y-6">
-        {{-- Header --}}
+
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-black tracking-tight text-zinc-900 sm:text-3xl">Claims Management</h1>
@@ -14,7 +14,6 @@
             </a>
         </div>
 
-        {{-- Status Filter Badges --}}
         <div class="flex flex-wrap items-center gap-2 border-b border-zinc-200 pb-3 text-xs">
             <span class="text-zinc-400 font-bold uppercase tracking-wider text-[10px]">Filter:</span>
             @foreach ([
@@ -36,7 +35,6 @@
             @endforeach
         </div>
 
-        {{-- Claims Table --}}
         <div class="rounded-3xl bg-white border border-zinc-200 shadow-xs overflow-hidden">
             @if ($claims->isNotEmpty())
                 <div class="overflow-x-auto">
@@ -112,3 +110,4 @@
         </div>
     </div>
 </x-layouts.admin>
+

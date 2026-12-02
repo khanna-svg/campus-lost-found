@@ -35,3 +35,4 @@ enum ClaimRequestStatus: string
         };
     }
 }
+

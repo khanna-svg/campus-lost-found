@@ -18,7 +18,6 @@
             <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 sm:p-8 space-y-6">
                 <h2 class="text-base font-semibold text-zinc-900 border-b border-zinc-100 pb-3">Item Details</h2>
 
-                {{-- Item Name & Category --}}
                 <div class="grid gap-5 sm:grid-cols-2">
                     <x-form.input
                         name="item_name"
@@ -51,7 +50,6 @@
                     </div>
                 </div>
 
-                {{-- Date & Time Lost --}}
                 <div class="grid gap-5 sm:grid-cols-2">
                     <x-form.input
                         name="date_lost"
@@ -69,7 +67,6 @@
                     />
                 </div>
 
-                {{-- Location Last Seen --}}
                 <x-form.input
                     name="location_last_seen"
                     label="Location Last Seen"
@@ -77,7 +74,6 @@
                     required
                 />
 
-                {{-- Detailed Public Description --}}
                 <div>
                     <label for="description" class="mb-1.5 block text-sm font-medium text-zinc-700">
                         Detailed Description <span class="text-zinc-900 font-bold" aria-hidden="true">*</span>
@@ -96,11 +92,9 @@
                 </div>
             </div>
 
-            {{-- Photograph & Private Verification Details --}}
             <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 sm:p-8 space-y-6">
                 <h2 class="text-base font-semibold text-zinc-900 border-b border-zinc-100 pb-3">Photograph & Private Details</h2>
 
-                {{-- Photo Upload (Interactive Preview & Drag-Drop Uploader) --}}
                 <x-form.image-upload
                     name="photo"
                     id="photo"
@@ -109,7 +103,6 @@
                     help="PNG, JPG, or WebP up to 5MB (Optional)"
                 />
 
-                {{-- Private Identifying Details --}}
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label for="identifying_details" class="block text-sm font-medium text-zinc-700">
@@ -135,7 +128,6 @@
                 </div>
             </div>
 
-            {{-- Submission Buttons --}}
             <div class="flex items-center justify-end gap-3 pt-2">
                 <a href="{{ route('dashboard') }}" class="rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 transition">
                     Cancel
@@ -147,3 +139,4 @@
         </form>
     </div>
 </x-layouts.app>
+

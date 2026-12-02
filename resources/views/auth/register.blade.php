@@ -19,3 +19,4 @@
         Already have an account? <a href="{{ route('login') }}" class="font-medium text-brand-700 hover:underline">Sign in</a>
     </x-slot:footer>
 </x-layouts.guest>
+

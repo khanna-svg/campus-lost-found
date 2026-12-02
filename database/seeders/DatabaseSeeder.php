@@ -9,12 +9,10 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed initial demo/test users into Supabase.
-     */
+
     public function run(): void
     {
-        // 1. Administrator Account
+
         $admin = User::firstOrNew(['email' => 'admin@gmail.com']);
         $admin->name = 'Campus Administrator';
         $admin->password = Hash::make('ryan123');
@@ -25,7 +23,6 @@ class DatabaseSeeder extends Seeder
         $admin->department = 'Administration';
         $admin->save();
 
-        // 2. Primary Student / Faculty Account
         $student = User::firstOrNew(['email' => 'figueroaryan@sac.edu.ph']);
         $student->name = 'Ryan Figueroa';
         $student->department = 'College of Computer Studies';
@@ -37,7 +34,6 @@ class DatabaseSeeder extends Seeder
         $student->school_id = 'SAC-STUDENT-01';
         $student->save();
 
-        // 3. Secondary Student / User Account
         $user2 = User::firstOrNew(['email' => 'user@gmail.com']);
         $user2->name = 'User';
         $user2->department = 'College of Computer Studies';
@@ -49,3 +45,4 @@ class DatabaseSeeder extends Seeder
         $user2->save();
     }
 }
+

@@ -15,9 +15,7 @@ use Illuminate\View\View;
 
 class ReportItemController extends Controller
 {
-    /**
-     * Show the unified report form (matching reference).
-     */
+
     public function create(Request $request): View
     {
         $defaultType = $request->query('type') === 'found' ? 'found' : 'lost';
@@ -25,9 +23,6 @@ class ReportItemController extends Controller
         return view('items.report', compact('defaultType'));
     }
 
-    /**
-     * Store a newly created lost or found item.
-     */
     public function store(Request $request, SupabaseStorageService $storage): RedirectResponse
     {
         $validated = $request->validate([
@@ -56,7 +51,6 @@ class ReportItemController extends Controller
             }
         }
 
-        // Get or fallback category safely
         $category = ItemCategory::where('is_active', true)->first()
             ?? ItemCategory::first()
             ?? ItemCategory::create([
@@ -104,3 +98,4 @@ class ReportItemController extends Controller
         return redirect()->route('items.index')->with('success', 'Item posted successfully! It is now listed in the directory.');
     }
 }
+

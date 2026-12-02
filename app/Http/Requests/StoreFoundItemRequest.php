@@ -38,3 +38,4 @@ class StoreFoundItemRequest extends FormRequest
         ];
     }
 }
+

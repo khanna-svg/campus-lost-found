@@ -42,7 +42,7 @@ class StoreClaimRequest extends FormRequest
             'evidence.*' => [
                 'file',
                 'mimes:jpeg,png,webp,pdf',
-                'max:5120', // 5MB
+                'max:5120',
             ],
         ];
     }
@@ -56,19 +56,16 @@ class StoreClaimRequest extends FormRequest
                 return;
             }
 
-            // Cannot claim own found report
             if ($foundItem->user_id === $this->user()?->id) {
                 $validator->errors()->add('found_item_id', 'You cannot claim an item that you reported finding.');
                 return;
             }
 
-            // Only approved items can be claimed
             if ($foundItem->status !== FoundItemStatus::Approved) {
                 $validator->errors()->add('found_item_id', 'This item is not currently available for claim.');
                 return;
             }
 
-            // Cannot have more than 1 active open claim on the same item
             $hasOpenClaim = ClaimRequest::where('found_item_id', $foundItem->id)
                 ->where('claimant_id', $this->user()?->id)
                 ->whereIn('status', ['pending', 'under_review', 'additional_information_required'])
@@ -91,3 +88,4 @@ class StoreClaimRequest extends FormRequest
         ];
     }
 }
+

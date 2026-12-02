@@ -58,9 +58,6 @@ class AppNotification extends Model
         return $query->whereNotNull('read_at');
     }
 
-    /**
-     * Check whether the related record still exists to prevent 404 redirects.
-     */
     public function relatedTargetExists(): bool
     {
         if (! $this->related_type || ! $this->related_id) {
@@ -79,9 +76,6 @@ class AppNotification extends Model
         };
     }
 
-    /**
-     * Compute route to the related model if applicable.
-     */
     public function getActionUrlAttribute(): ?string
     {
         if (! $this->related_type || ! $this->related_id) {
@@ -100,3 +94,4 @@ class AppNotification extends Model
         };
     }
 }
+

@@ -55,7 +55,7 @@ class CheckSupabase extends Command
         }
 
         $headers = ['apikey' => $key];
-        if (str_starts_with($key, 'eyJ')) { // legacy JWT-style service_role key
+        if (str_starts_with($key, 'eyJ')) {
             $headers['Authorization'] = 'Bearer '.$key;
         }
 
@@ -96,3 +96,4 @@ class CheckSupabase extends Command
         return $ok ? self::SUCCESS : self::FAILURE;
     }
 }
+

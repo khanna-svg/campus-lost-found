@@ -11,7 +11,6 @@
             </div>
         @endif
 
-        {{-- Account details --}}
         <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200">
             <h2 class="text-base font-bold text-zinc-900">Account details</h2>
             <form method="POST" action="{{ route('profile.update') }}" class="mt-5 space-y-5" novalidate>
@@ -32,7 +31,6 @@
             </form>
         </section>
 
-        {{-- Password --}}
         <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200">
             <h2 class="text-base font-bold text-zinc-900">Change password</h2>
             <form method="POST" action="{{ route('profile.password.update') }}" class="mt-5 space-y-5" novalidate>
@@ -51,3 +49,4 @@
         </section>
     </div>
 </x-layouts.app>
+

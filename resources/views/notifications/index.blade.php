@@ -1,6 +1,6 @@
 <x-layouts.app title="Notification Center">
     <div class="mx-auto max-w-4xl space-y-8">
-        {{-- Header & Actions --}}
+
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">Notification Center</h1>
@@ -19,7 +19,6 @@
             @endif
         </div>
 
-        {{-- Filter Tabs (Monochrome) --}}
         <div class="flex items-center gap-2 border-b border-zinc-200 pb-3">
             <a href="{{ route('notifications.index', ['filter' => 'all']) }}"
                @class([
@@ -44,7 +43,6 @@
             </a>
         </div>
 
-        {{-- Notifications List --}}
         @if ($notifications->isNotEmpty())
             <div class="space-y-3">
                 @foreach ($notifications as $notification)
@@ -54,7 +52,7 @@
                         'bg-white ring-zinc-200 hover:bg-zinc-50' => $notification->isRead(),
                     ])>
                         <div class="flex items-start gap-3.5 min-w-0">
-                            {{-- Event Icon --}}
+
                             <div class="mt-0.5 shrink-0">
                                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-200 text-zinc-900 font-bold">
                                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -81,7 +79,6 @@
                             </div>
                         </div>
 
-                        {{-- Actions --}}
                         <div class="flex items-center gap-2 shrink-0 self-center">
                             @if ($notification->action_url)
                                 <form method="POST" action="{{ route('notifications.read', $notification) }}">
@@ -113,3 +110,4 @@
         @endif
     </div>
 </x-layouts.app>
+

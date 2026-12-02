@@ -10,9 +10,7 @@ use Illuminate\Support\Str;
 
 class AuditLogger
 {
-    /**
-     * Record an immutable entry in the system audit trail.
-     */
+
     public function log(
         string $action,
         ?Model $subject = null,
@@ -27,7 +25,6 @@ class AuditLogger
             $subjectId = $subject->getKey();
         }
 
-        // Limit user-agent to 250 chars as defined by schema varchar(255)
         $ua = Str::limit((string) Request::userAgent(), 250);
         $ip = Request::ip();
 
@@ -44,3 +41,4 @@ class AuditLogger
         ]);
     }
 }
+

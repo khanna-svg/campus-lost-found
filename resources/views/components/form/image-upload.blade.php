@@ -20,7 +20,6 @@
         <span id="{{ $id }}-size-indicator" class="text-xs font-mono text-zinc-500 hidden"></span>
     </div>
 
-    {{-- Dropzone & Preview Container --}}
     <div
         id="{{ $id }}-dropzone"
         class="relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/50 p-6 transition-all duration-200 hover:border-zinc-900 hover:bg-zinc-100/50 cursor-pointer text-center"
@@ -28,7 +27,7 @@
         role="button"
         aria-label="Upload photo"
     >
-        {{-- Hidden File Input --}}
+
         <input
             type="file"
             id="{{ $id }}"
@@ -38,7 +37,6 @@
             class="sr-only"
         >
 
-        {{-- Empty / Initial State --}}
         <div id="{{ $id }}-empty-state" class="{{ $currentUrl ? 'hidden' : 'flex' }} flex-col items-center justify-center py-4 space-y-2 pointer-events-none">
             <div class="flex h-12 w-12 items-center justify-center rounded-full bg-white ring-1 ring-zinc-200 shadow-sm text-zinc-700">
                 <svg class="h-6 w-6 text-zinc-800" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -52,7 +50,6 @@
             <p class="text-xs text-zinc-500">{{ $help }}</p>
         </div>
 
-        {{-- Preview State (Populated when user selects a photo or when currentUrl exists) --}}
         <div id="{{ $id }}-preview-state" class="{{ $currentUrl ? 'flex' : 'hidden' }} flex-col items-center justify-center w-full space-y-3">
             <div class="relative max-h-72 w-full max-w-md overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
                 <img
@@ -90,7 +87,6 @@
         </div>
     </div>
 
-    {{-- Error message banner --}}
     <div id="{{ $id }}-client-error" class="hidden rounded-lg bg-red-50 p-2.5 text-xs font-medium text-red-700 ring-1 ring-red-200"></div>
 
     @error($name)
@@ -137,7 +133,6 @@
         clearError();
         if (!file) return;
 
-        // Validation: Image type
         const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
         if (!validTypes.includes(file.type)) {
             showError('Invalid file type. Please select a JPG, PNG, or WebP image.');
@@ -145,7 +140,6 @@
             return;
         }
 
-        // Validation: Max 5MB (5,242,880 bytes)
         if (file.size > 5242880) {
             showError('File is too large (' + formatBytes(file.size) + '). Maximum allowed photo size is 5MB.');
             input.value = '';
@@ -169,13 +163,11 @@
         reader.readAsDataURL(file);
     }
 
-    // Click on dropzone opens file dialog (unless clicking remove or change)
     dropzone.addEventListener('click', function(e) {
         if (e.target.closest('#{{ $id }}-remove-btn')) return;
         input.click();
     });
 
-    // Keyboard navigation (Enter / Space)
     dropzone.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -216,7 +208,6 @@
         });
     }
 
-    // Drag and drop support
     ['dragenter', 'dragover'].forEach(function(eventName) {
         dropzone.addEventListener(eventName, function(e) {
             e.preventDefault();
@@ -241,7 +232,6 @@
         }
     });
 
-    // Paste support (Ctrl+V)
     window.addEventListener('paste', function(e) {
         if (!e.clipboardData || !e.clipboardData.files) return;
         const file = e.clipboardData.files[0];
@@ -254,3 +244,4 @@
     });
 })();
 </script>
+

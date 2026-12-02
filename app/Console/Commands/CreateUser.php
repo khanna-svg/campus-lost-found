@@ -31,10 +31,8 @@ class CreateUser extends Command
         $email = strtolower((string) ($this->option('email') ?: text('Email address', required: true)));
         $schoolId = $this->option('school-id') ?: null;
 
-        // Passwords are always asked interactively so they never end up in shell history.
         $plain = password('Password', required: true, hint: 'At least '.config('campus.password_min_length').' characters, letters and numbers');
 
-        // School-domain rule applies to student/faculty accounts. Admins may use any valid email.
         $emailRules = ['required', 'email', 'max:255', 'unique:users,email'];
         if (! $isAdmin) {
             $emailRules[] = new SchoolEmail;
@@ -69,3 +67,4 @@ class CreateUser extends Command
         return self::SUCCESS;
     }
 }
+

@@ -35,3 +35,4 @@ class StoreLostItemRequest extends FormRequest
         ];
     }
 }
+

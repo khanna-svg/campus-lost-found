@@ -1,6 +1,6 @@
 <x-layouts.admin :title="'Verify Claim #' . substr($claim->id, 0, 8)">
     <div class="space-y-6">
-        {{-- Header & Breadcrumbs --}}
+
         <div>
             <nav class="flex items-center gap-2 text-xs font-medium text-zinc-400 mb-2">
                 <a href="{{ route('admin.dashboard') }}" class="hover:text-zinc-800">Dashboard</a>
@@ -20,9 +20,8 @@
             </div>
         </div>
 
-        {{-- Verification Side-by-Side Grid --}}
         <div class="grid gap-6 lg:grid-cols-2">
-            {{-- Column 1: Found Item Physical Truth (Recorded by Finder) --}}
+
             <div class="space-y-4">
                 <div class="rounded-3xl bg-white p-6 border border-zinc-200 shadow-xs space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
@@ -54,7 +53,6 @@
                 </div>
             </div>
 
-            {{-- Column 2: Claimant's Submitted Evidence & Review Actions --}}
             <div class="space-y-4">
                 <div class="rounded-3xl bg-white p-6 border border-zinc-200 shadow-xs space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
@@ -67,7 +65,9 @@
                         <p class="text-xs text-zinc-800 font-medium whitespace-pre-line leading-relaxed">{{ $claim->proof_description ?: ($claim->claim_description ?: 'No statement provided by claimant.') }}</p>
                     </div>
 
-                    @php $evidenceUrls = $claim->evidence_urls; @endphp
+                    @php
+$evidenceUrls = $claim->evidence_urls;
+@endphp
                     @if (! empty($evidenceUrls))
                         <div>
                             <span class="text-[11px] font-bold uppercase text-zinc-400 block mb-2">Attached Proof Images ({{ count($evidenceUrls) }})</span>
@@ -96,11 +96,9 @@
                     @endif
                 </div>
 
-                {{-- Action Panel --}}
                 <div class="rounded-3xl bg-white p-6 border border-zinc-200 shadow-xs space-y-4">
                     <h3 class="text-sm font-bold text-zinc-900 border-b border-zinc-100 pb-3">Verification Decisions</h3>
 
-                    {{-- 1. Approve Claim Form --}}
                     @if (in_array($claim->status->value, ['pending', 'under_review', 'additional_information_required']))
                         <form method="POST" action="{{ route('admin.claims.approve', $claim) }}" class="rounded-2xl bg-zinc-50 p-4 border border-zinc-200 space-y-3">
                             @csrf
@@ -122,7 +120,6 @@
                         </form>
                     @endif
 
-                    {{-- 2. Record Physical Hand-Over Form --}}
                     @if ($claim->status->value === 'approved')
                         <form method="POST" action="{{ route('admin.claims.record-return', $claim) }}" class="rounded-2xl bg-black text-white p-5 space-y-3">
                             @csrf
@@ -172,7 +169,6 @@
                         </form>
                     @endif
 
-                    {{-- 3. Completed Claim Display --}}
                     @if ($claim->status->value === 'completed')
                         <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
@@ -202,7 +198,6 @@
                         </div>
                     @endif
 
-                    {{-- 4. Rejected Claim Display --}}
                     @if ($claim->status->value === 'rejected')
                         <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1.5 text-xs">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-rose-700 flex items-center gap-1.5">
@@ -216,7 +211,6 @@
                         </div>
                     @endif
 
-                    {{-- 5. Reject Claim Option (When Not Yet Resolved/Rejected) --}}
                     @if (! in_array($claim->status->value, ['rejected', 'completed']))
                         <details class="pt-2 text-xs">
                             <summary class="cursor-pointer font-semibold text-rose-600 hover:text-rose-800">
@@ -236,3 +230,4 @@
         </div>
     </div>
 </x-layouts.admin>
+

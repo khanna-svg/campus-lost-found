@@ -1,6 +1,6 @@
 <x-layouts.admin title="Category Management">
     <div class="space-y-6">
-        {{-- Header --}}
+
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">Item Categories</h1>
             <p class="mt-1 text-sm text-slate-500">
@@ -8,7 +8,6 @@
             </p>
         </div>
 
-        {{-- Add Category Form --}}
         <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-3">Add New Category</h2>
             <form method="POST" action="{{ route('admin.categories.store') }}" class="flex flex-col sm:flex-row gap-3 items-end">
@@ -27,7 +26,6 @@
             </form>
         </div>
 
-        {{-- Categories Table --}}
         <div class="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
@@ -78,3 +76,4 @@
         </div>
     </div>
 </x-layouts.admin>
+

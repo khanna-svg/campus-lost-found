@@ -16,9 +16,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AnalyticsController extends Controller
 {
-    /**
-     * Analytics and recovery intelligence dashboard.
-     */
+
     public function index(Request $request): View
     {
         $dateFrom = $request->query('date_from');
@@ -44,16 +42,13 @@ class AnalyticsController extends Controller
         $totalFound = $foundQuery->count();
         $totalReturned = $returnsQuery->count();
 
-        // Recovery Rate: (Reunited Items / Found Items) * 100%
         $recoveryRate = $totalFound > 0 ? round(($totalReturned / $totalFound) * 100, 1) : 0;
 
-        // Category breakdown
         $categories = ItemCategory::withCount([
             'foundItems' => fn ($q) => $dateFrom ? $q->whereDate('date_found', '>=', $dateFrom) : $q,
             'lostItems' => fn ($q) => $dateFrom ? $q->whereDate('date_lost', '>=', $dateFrom) : $q,
         ])->get();
 
-        // Status distributions
         $foundStatusDistribution = FoundItem::select('status', DB::raw('count(*) as count'))
             ->groupBy('status')
             ->pluck('count', 'status');
@@ -75,9 +70,6 @@ class AnalyticsController extends Controller
         ));
     }
 
-    /**
-     * Export lost and found reports as a clean CSV stream.
-     */
     public function exportReportsCsv(Request $request): StreamedResponse
     {
         $filename = 'campus-reports-' . now()->format('Y-m-d-His') . '.csv';
@@ -90,10 +82,8 @@ class AnalyticsController extends Controller
         return response()->stream(function () {
             $handle = fopen('php://output', 'w');
 
-            // BOM for UTF-8 Excel support
             fputs($handle, "\xEF\xBB\xBF");
 
-            // Header row
             fputcsv($handle, [
                 'Report ID',
                 'Report Type',
@@ -107,7 +97,6 @@ class AnalyticsController extends Controller
                 'Created At',
             ]);
 
-            // Stream Found Items
             FoundItem::with(['user', 'category'])->chunk(100, function ($items) use ($handle) {
                 foreach ($items as $item) {
                     fputcsv($handle, [
@@ -125,7 +114,6 @@ class AnalyticsController extends Controller
                 }
             });
 
-            // Stream Lost Items
             LostItem::with(['user', 'category'])->chunk(100, function ($items) use ($handle) {
                 foreach ($items as $item) {
                     fputcsv($handle, [
@@ -147,9 +135,6 @@ class AnalyticsController extends Controller
         }, 200, $headers);
     }
 
-    /**
-     * Export claim requests and verification history as CSV stream.
-     */
     public function exportClaimsCsv(Request $request): StreamedResponse
     {
         $filename = 'campus-claims-' . now()->format('Y-m-d-His') . '.csv';
@@ -162,7 +147,6 @@ class AnalyticsController extends Controller
         return response()->stream(function () {
             $handle = fopen('php://output', 'w');
 
-            // BOM for UTF-8 Excel support
             fputs($handle, "\xEF\xBB\xBF");
 
             fputcsv($handle, [
@@ -195,16 +179,12 @@ class AnalyticsController extends Controller
         }, 200, $headers);
     }
 
-    /**
-     * Sanitize string against CSV Formula Injection (=, +, -, @).
-     */
     protected function sanitizeCsv(?string $value): string
     {
         if ($value === null || $value === '') {
             return '';
         }
 
-        // Escape dangerous initial characters that could trigger spreadsheet formula execution
         if (in_array($value[0], ['=', '+', '-', '@', "\t", "\r"])) {
             return "'" . $value;
         }
@@ -212,3 +192,4 @@ class AnalyticsController extends Controller
         return $value;
     }
 }
+

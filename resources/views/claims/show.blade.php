@@ -1,6 +1,6 @@
 <x-layouts.app :title="'Claim #' . substr($claim->id, 0, 8) . ' · ' . $claim->foundItem->item_name">
     <div class="mx-auto max-w-4xl space-y-8">
-        {{-- Breadcrumb & Title --}}
+
         <div>
             <nav class="flex items-center gap-2 text-xs font-medium text-zinc-500 mb-2">
                 <a href="{{ route('dashboard') }}" class="hover:text-black">Dashboard</a>
@@ -22,7 +22,6 @@
             </div>
         </div>
 
-        {{-- Status Alert Banners --}}
         @if ($claim->status->value === 'pending')
             <div class="rounded-2xl border border-zinc-300 bg-zinc-100 p-5">
                 <div class="flex gap-3">
@@ -83,7 +82,6 @@
                     </div>
                 </div>
 
-                {{-- Claimant Response Form (Visible only to Claimant) --}}
                 @if (!empty($isClaimant) && $isClaimant)
                     <form method="POST" action="{{ route('claims.respond', $claim) }}" class="pt-3 border-t border-zinc-300 space-y-3">
                         @csrf
@@ -125,7 +123,6 @@
                     </div>
                 </div>
 
-                {{-- Retrieval / Meetup Instructions Card --}}
                 <div class="rounded-xl bg-zinc-900 p-4 border border-zinc-800 text-xs text-zinc-300 space-y-2">
                     <h3 class="font-bold text-white uppercase tracking-wider text-[11px]">
                         {{ $claim->foundItem->isKeptByFinder() ? 'Meetup & Handover Details' : 'How to Retrieve Your Item' }}
@@ -223,7 +220,6 @@
             </div>
         @endif
 
-        {{-- Found Item Reference Card --}}
         <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 space-y-4">
             <h2 class="text-base font-bold text-zinc-900 border-b border-zinc-100 pb-3">Item Details</h2>
             <div class="flex items-center gap-4">
@@ -247,7 +243,6 @@
             </div>
         </div>
 
-        {{-- Submitted Proof Card --}}
         <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 space-y-5">
             <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
                 <h2 class="text-base font-bold text-zinc-900">
@@ -293,8 +288,9 @@
                 </div>
             @endif
 
-            {{-- Evidence Files --}}
-            @php $evidenceUrls = $claim->evidence_urls; @endphp
+            @php
+$evidenceUrls = $claim->evidence_urls;
+@endphp
             @if (! empty($evidenceUrls))
                 <div>
                     <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Attached Proof Files ({{ count($evidenceUrls) }})</span>
@@ -312,7 +308,6 @@
             @endif
         </div>
 
-        {{-- Finder Verification & Handover Action Panel --}}
         @if (!empty($isFinder) && $isFinder && $claim->foundItem->isKeptByFinder())
             <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 space-y-5">
                 <div class="border-b border-zinc-100 pb-3">
@@ -320,9 +315,8 @@
                     <p class="text-xs text-zinc-500">Since you are keeping this item, you verify the proof and coordinate the physical handover directly with the owner.</p>
                 </div>
 
-                {{-- State 1: Pending or Under Review or Info Required --}}
                 @if (in_array($claim->status->value, ['pending', 'under_review', 'additional_information_required']))
-                    {{-- Form A: Approve Claim & Set Meetup Instructions --}}
+
                     <form method="POST" action="{{ route('claims.finder-approve', $claim) }}" class="rounded-2xl bg-zinc-50 p-4 border border-zinc-200 space-y-3">
                         @csrf
                         <div>
@@ -348,7 +342,6 @@
                         </button>
                     </form>
 
-                    {{-- Form B: Request Additional Clarification --}}
                     <form method="POST" action="{{ route('claims.finder-request-info', $claim) }}" class="rounded-2xl bg-zinc-50 p-4 border border-zinc-200 space-y-2">
                         @csrf
                         <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-900">Need More Verification Details?</h4>
@@ -362,7 +355,6 @@
                         </button>
                     </form>
 
-                    {{-- Form C: Reject Claim --}}
                     <details class="text-xs pt-1">
                         <summary class="cursor-pointer font-semibold text-rose-600 hover:text-rose-800">
                             Reject this claim?
@@ -377,7 +369,6 @@
                     </details>
                 @endif
 
-                {{-- State 2: Approved -> Record Physical Handover --}}
                 @if ($claim->status->value === 'approved')
                     <form method="POST" action="{{ route('claims.finder-return', $claim) }}" class="rounded-2xl bg-black text-white p-5 space-y-3">
                         @csrf
@@ -427,7 +418,6 @@
                     </form>
                 @endif
 
-                {{-- State 3: Completed --}}
                 @if ($claim->status->value === 'completed')
                     <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
@@ -457,7 +447,6 @@
                     </div>
                 @endif
 
-                {{-- State 4: Rejected --}}
                 @if ($claim->status->value === 'rejected')
                     <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1.5 text-xs">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-rose-700 flex items-center gap-1.5">
@@ -472,7 +461,6 @@
             </div>
         @endif
 
-        {{-- Back Navigation --}}
         <div class="flex items-center justify-between pt-2">
             <a href="{{ route('claims.index') }}" class="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 transition">
                 ← Back to My Claims
@@ -483,3 +471,4 @@
         </div>
     </div>
 </x-layouts.app>
+
