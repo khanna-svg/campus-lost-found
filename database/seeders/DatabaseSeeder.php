@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
 
         // 3. Secondary Student / User Account
         $user2 = User::firstOrNew(['email' => 'user@gmail.com']);
-        $user2->name = 'SAC User';
+        $user2->name = 'User';
         $user2->department = 'College of Computer Studies';
         $user2->password = Hash::make('ryan123');
         $user2->role = UserRole::User;
