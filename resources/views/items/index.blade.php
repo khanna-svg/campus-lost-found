@@ -275,6 +275,45 @@
                 <div id="modal-item-description" class="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-5 text-sm leading-relaxed text-zinc-700 whitespace-pre-line"></div>
             </div>
 
+            {{-- Inline "I Found This Item" Form (Shown when finder clicks button on someone else's Lost Item) --}}
+            @if (auth()->check() && ! auth()->user()->isAdmin())
+                <form id="modal-notify-found-form" method="POST" action="" class="hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-4 space-y-3">
+                    @csrf
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-900">Notify Owner Directly</h4>
+                        <button type="button" onclick="toggleModalNotifyFoundForm(false)" class="text-[11px] font-semibold text-zinc-500 hover:text-black cursor-pointer">
+                            Cancel
+                        </button>
+                    </div>
+                    <p class="text-xs text-zinc-600">
+                        Let the owner know you have their item and share where/when to meet on campus to return it.
+                    </p>
+                    <div>
+                        <label for="modal-finder-contact" class="block text-[11px] font-bold text-zinc-700 mb-1">Your Contact Info *</label>
+                        <input type="text"
+                               id="modal-finder-contact"
+                               name="contact_info"
+                               value="{{ auth()->user()->phone ?: auth()->user()->email }}"
+                               placeholder="Phone number, Messenger, or email"
+                               required
+                               class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 focus:border-black focus:outline-none focus:ring-1 focus:ring-black">
+                    </div>
+                    <div>
+                        <label for="modal-finder-message" class="block text-[11px] font-bold text-zinc-700 mb-1">Message &amp; Meetup Details *</label>
+                        <textarea id="modal-finder-message"
+                                  name="message"
+                                  rows="3"
+                                  required
+                                  minlength="5"
+                                  placeholder="e.g., Hi! I found your item near the library. Let's meet at the canteen at 2:00 PM so I can return it to you."
+                                  class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 focus:border-black focus:outline-none focus:ring-1 focus:ring-black"></textarea>
+                    </div>
+                    <button type="submit" class="w-full rounded-xl bg-black px-4 py-2.5 text-xs font-bold text-white hover:bg-zinc-800 transition cursor-pointer">
+                        Send Notification to Owner
+                    </button>
+                </form>
+            @endif
+
             {{-- Modal Actions Footer --}}
             <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -293,6 +332,17 @@
                             </svg>
                             Claim this item
                         </a>
+
+                        {{-- "I Found This Item" Button (Regular Students on other people's unresolved lost items) --}}
+                        <button type="button"
+                                id="modal-notify-found-btn"
+                                onclick="toggleModalNotifyFoundForm(true)"
+                                class="hidden items-center gap-1.5 rounded-xl bg-black px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-zinc-800 transition cursor-pointer">
+                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                            </svg>
+                            I Found This Item
+                        </button>
                     @endif
                 </div>
 
@@ -552,9 +602,48 @@
                 }
             }
 
+            // "I Found This Item" button & form (Students on other people's unresolved lost items)
+            const notifyFoundBtn = document.getElementById('modal-notify-found-btn');
+            const notifyFoundForm = document.getElementById('modal-notify-found-form');
+            if (notifyFoundForm) {
+                notifyFoundForm.classList.add('hidden');
+                notifyFoundForm.action = item.notify_found_route || '';
+                const msgInput = document.getElementById('modal-finder-message');
+                if (msgInput) msgInput.value = '';
+            }
+            if (notifyFoundBtn) {
+                if (item.can_notify_found && item.notify_found_route) {
+                    notifyFoundBtn.classList.remove('hidden');
+                    notifyFoundBtn.classList.add('inline-flex');
+                } else {
+                    notifyFoundBtn.classList.add('hidden');
+                    notifyFoundBtn.classList.remove('inline-flex');
+                }
+            }
+
             // Display modal
             document.getElementById('item-details-modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+        }
+
+        function toggleModalNotifyFoundForm(show) {
+            const form = document.getElementById('modal-notify-found-form');
+            const btn = document.getElementById('modal-notify-found-btn');
+            if (!form) return;
+            if (show) {
+                form.classList.remove('hidden');
+                if (btn) {
+                    btn.classList.add('hidden');
+                    btn.classList.remove('inline-flex');
+                }
+                form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                form.classList.add('hidden');
+                if (btn && form.action) {
+                    btn.classList.remove('hidden');
+                    btn.classList.add('inline-flex');
+                }
+            }
         }
 
         function closeItemModal() {

@@ -220,6 +220,16 @@ class ItemDiscoveryController extends Controller
             $item->can_claim = $canClaim;
             $item->claim_route = $canClaim ? route('claims.create', $item->id) : null;
 
+            // "I Found This Item" action for students on other people's unresolved lost items
+            $canNotifyFound = auth()->check()
+                && ! auth()->user()->isAdmin()
+                && $item->item_type === 'lost'
+                && ! $isResolved
+                && auth()->id() !== $item->user_id;
+
+            $item->can_notify_found = $canNotifyFound;
+            $item->notify_found_route = $canNotifyFound ? route('lost-items.notify-found', $item->id) : null;
+
             return $item;
         });
 

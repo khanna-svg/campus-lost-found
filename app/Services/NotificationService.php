@@ -248,4 +248,25 @@ class NotificationService
             );
         }
     }
+
+    /**
+     * 9. Another User Found a Reported Lost Item (Direct Student-to-Student Return)
+     */
+    public function lostItemFoundByUser(
+        LostItem $lostItem,
+        User $finder,
+        string $contactInfo,
+        string $message
+    ): AppNotification {
+        $title = \Illuminate\Support\Str::limit('Someone Found Your Item · ' . $lostItem->item_name, 145);
+
+        return $this->send(
+            $lostItem->user_id,
+            'announcement',
+            $title,
+            "{$finder->name} found your '{$lostItem->item_name}' and wants to return it to you! Contact: {$contactInfo} | Meetup / Message: {$message}",
+            'lost_item',
+            $lostItem->id
+        );
+    }
 }

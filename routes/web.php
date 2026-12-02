@@ -61,6 +61,9 @@ Route::middleware(['auth', 'active', 'password.changed'])->group(function () {
     Route::post('/lost-items', [LostItemController::class, 'store'])->name('lost-items.store');
     Route::get('/lost-items/{lostItem}', [LostItemController::class, 'show'])->name('lost-items.show');
     Route::patch('/lost-items/{lostItem}/toggle-resolve', [LostItemController::class, 'toggleResolve'])->name('lost-items.toggle-resolve');
+    Route::post('/lost-items/{lostItem}/notify-found', [LostItemController::class, 'notifyFound'])
+        ->middleware('throttle:10,1')
+        ->name('lost-items.notify-found');
 
     // Found Item Reporting (Module 3)
     Route::get('/report-found', [FoundItemController::class, 'create'])->name('found-items.create');

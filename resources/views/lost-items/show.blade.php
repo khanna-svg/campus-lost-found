@@ -130,6 +130,70 @@
                 </div>
             </div>
 
+            {{-- Finder Alerts (Visible to Owner & Admin when someone clicks "I Found This Item") --}}
+            @if ($isAuthorized && isset($finderAlerts) && $finderAlerts->isNotEmpty())
+                <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-emerald-950">
+                            Messages from Students Who Found This Item ({{ $finderAlerts->count() }})
+                        </h3>
+                        <span class="text-[11px] font-semibold text-emerald-700">Direct Return Alerts</span>
+                    </div>
+                    <div class="space-y-2">
+                        @foreach ($finderAlerts as $alert)
+                            <div class="rounded-xl bg-white border border-emerald-200/80 p-3.5 space-y-1">
+                                <p class="text-xs text-zinc-800 leading-relaxed whitespace-pre-line">{{ $alert->message }}</p>
+                                <span class="block text-[11px] text-zinc-400">{{ $alert->created_at->diffForHumans() }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            {{-- "I Found This Item" Form (Visible to other non-admin students when unresolved) --}}
+            @if (auth()->check() && ! auth()->user()->isAdmin() && $lostItem->user_id !== auth()->id() && $lostItem->status->value !== 'resolved')
+                <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 space-y-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-zinc-900">Did you find this item?</h3>
+                        <p class="text-xs text-zinc-600 mt-0.5">
+                            Send your contact info and meetup details directly to <strong>{{ $lostItem->user->name }}</strong> so you can return it without going through the Admin Office.
+                        </p>
+                    </div>
+                    <form method="POST" action="{{ route('lost-items.notify-found', $lostItem) }}" class="space-y-3">
+                        @csrf
+                        <div>
+                            <label for="finder-contact" class="block text-xs font-bold text-zinc-700 mb-1">Your Contact Info *</label>
+                            <input type="text"
+                                   id="finder-contact"
+                                   name="contact_info"
+                                   value="{{ old('contact_info', auth()->user()->phone ?: auth()->user()->email) }}"
+                                   placeholder="Phone number, Messenger, or email"
+                                   required
+                                   class="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs text-zinc-900 focus:border-black focus:outline-none focus:ring-1 focus:ring-black">
+                            @error('contact_info')
+                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <label for="finder-message" class="block text-xs font-bold text-zinc-700 mb-1">Message &amp; Meetup Details *</label>
+                            <textarea id="finder-message"
+                                      name="message"
+                                      rows="3"
+                                      required
+                                      minlength="5"
+                                      placeholder="e.g., Hi! I found your item near the library. Let's meet at the canteen at 2:00 PM so I can return it."
+                                      class="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs text-zinc-900 focus:border-black focus:outline-none focus:ring-1 focus:ring-black">{{ old('message') }}</textarea>
+                            @error('message')
+                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-black px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-zinc-800 transition cursor-pointer">
+                            I Found This Item — Notify Owner
+                        </button>
+                    </form>
+                </div>
+            @endif
+
             {{-- Resolve Actions --}}
             @if ($isAuthorized)
                 <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">

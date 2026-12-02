@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Enums\LostItemStatus;
 use App\Http\Requests\StoreLostItemRequest;
+use App\Models\AppNotification;
 use App\Models\ItemCategory;
 use App\Models\LostItem;
+use App\Services\NotificationService;
 use App\Services\SupabaseStorageService;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -66,7 +68,50 @@ class LostItemController extends Controller
         // Ensure user is authorized to view private identifying details (reporter or admin only)
         $isAuthorized = $user->isAdmin() || $lostItem->user_id === $user->id;
 
-        return view('lost-items.show', compact('lostItem', 'isAuthorized'));
+        $lostItem->load(['user', 'category']);
+
+        $finderAlerts = $isAuthorized
+            ? AppNotification::where('related_type', 'lost_item')
+                ->where('related_id', $lostItem->id)
+                ->where('type', 'announcement')
+                ->latest()
+                ->get()
+            : collect();
+
+        return view('lost-items.show', compact('lostItem', 'isAuthorized', 'finderAlerts'));
+    }
+
+    /**
+     * Allow another student who found a lost item to notify the owner directly for return.
+     */
+    public function notifyFound(
+        Request $request,
+        LostItem $lostItem,
+        NotificationService $notifications
+    ): RedirectResponse {
+        $user = $request->user();
+
+        if ($lostItem->user_id === $user->id) {
+            return back()->with('error', 'This is your own lost item report.');
+        }
+
+        if ($lostItem->status === LostItemStatus::Resolved) {
+            return back()->with('info', 'This lost item has already been marked as resolved.');
+        }
+
+        $validated = $request->validate([
+            'contact_info' => ['required', 'string', 'max:255'],
+            'message' => ['required', 'string', 'min:5', 'max:1000'],
+        ]);
+
+        $notifications->lostItemFoundByUser(
+            $lostItem,
+            $user,
+            $validated['contact_info'],
+            $validated['message']
+        );
+
+        return back()->with('success', "Owner notified! {$lostItem->user->name} has been sent your contact info and meetup message.");
     }
 
     /**
